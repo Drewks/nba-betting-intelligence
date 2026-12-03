@@ -270,9 +270,15 @@ class TelegramAlertBot:
         return msg
 
     def format_stale_line_alert(self, stale: dict[str, Any]) -> str:
-        """Formats a fast-breaking stale line latency opportunity."""
-        retail_book = stale.get("retail_provider", "RETAbet Perú")
-        sharp_book = stale.get("sharp_provider", "Pinnacle")
+        """
+        Formats a fast-breaking stale line latency opportunity. Accepts both producers' keys:
+        StaleLineHunter.identify_stale_lines (`retail_bookmaker`, `sharp_bookmaker`, `retail_odds`,
+        `sharp_odds`, used by the live monitor) and detect_stale_line_opportunity (`retail_provider`,
+        `sharp_provider`, ...). Reading only the latter labelled every live-monitor alert "RETAbet Perú",
+        whatever book offered the price. Book names sit inside *bold* entities, so they need no escaping.
+        """
+        retail_book = stale.get("retail_bookmaker") or stale.get("retail_provider") or "Casa minorista"
+        sharp_book = stale.get("sharp_bookmaker") or stale.get("sharp_provider") or "Sharp"
         sel = stale.get("selection", "")
         r_odds_raw = stale.get("retail_offered_odds") or stale.get("retail_odds")
         r_odds_str = f"{float(r_odds_raw):.2f}" if r_odds_raw is not None and float(r_odds_raw) > 1.0 else "N/A"

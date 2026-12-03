@@ -40,6 +40,7 @@ from src.ingestion.stale_line_hunter import StaleLineHunter
 from src.reporting.telegram_bot import TelegramAlertBot
 from src.storage.db import DatabaseManager
 from src.utils.team_dictionary import format_matchup
+from src.validation.validator import DataValidationError, parse_iso_utc
 
 logger = logging.getLogger("PeruOddsScraper")
 
@@ -49,6 +50,13 @@ TEAPUESTO_TOURNAMENT_EVENTS_URL = "https://api-latam.core-ix.com/api/v1/tourname
 BETANO_NBA_API_URL = "https://www.betano.pe/api/sport/basquetbol/norteamerica/nba/441g/"
 PINNACLE_NBA_MATCHUPS_URL = "https://guest.api.arcadia.pinnacle.com/0.1/leagues/487/matchups"
 PINNACLE_NBA_MARKETS_URL = "https://guest.api.arcadia.pinnacle.com/0.1/leagues/487/markets/straight"
+
+# A stale line or a surebet only exists between quotes that are on the board at the same time. A quote
+# read back from the database (instead of fetched in this call) is compared only if it is at most this old.
+# On 2026-12-02 a 5 h 21 min old Pinnacle quote (DET 1.40 / MEM 3.13) was compared with a fresh Te Apuesto
+# quote (DET 1.57) while Pinnacle itself already offered 1.62 / 2.46, and Telegram received a false
+# "+12.1% stale line" and a false "+4.36% risk-free surebet".
+MAX_COMPARISON_QUOTE_AGE_MINUTES = 15.0
 
 
 class LivePeruOddsScraper:
@@ -70,8 +78,10 @@ class LivePeruOddsScraper:
         bankroll_pen: float = 100.0,
         request_timeout: float = 8.0,
         enable_live_network: bool | None = None,
+        max_comparison_quote_age_minutes: float = MAX_COMPARISON_QUOTE_AGE_MINUTES,
     ) -> None:
         self.db = db
+        self.max_comparison_quote_age_minutes = float(max_comparison_quote_age_minutes)
         self.min_clv_pct = min_clv_pct
         self.min_arb_margin_pct = min_arb_margin_pct
         self.bankroll_pen = bankroll_pen
@@ -119,6 +129,20 @@ class LivePeruOddsScraper:
             "events_count": events_count,
             "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }
+
+    def _stored_quote_age_minutes(self, captured_at: str | None, now: datetime) -> float | None:
+        """Age in minutes of a quote read back from the database; None if its timestamp is missing or unreadable."""
+        if not captured_at:
+            return None
+        try:
+            return (now - parse_iso_utc(str(captured_at))).total_seconds() / 60.0
+        except DataValidationError:
+            return None
+
+    def _stored_quote_is_comparable(self, captured_at: str | None, now: datetime) -> bool:
+        """A stored quote takes part in stale-line/surebet detection only if it is recent enough."""
+        age = self._stored_quote_age_minutes(captured_at, now)
+        return age is not None and age <= self.max_comparison_quote_age_minutes
 
     def get_source_diagnostics(self) -> dict[str, dict[str, Any]]:
         """Returns latest real status for every sportsbook feed checked by this instance."""
@@ -418,56 +442,27 @@ class LivePeruOddsScraper:
         Consolidates odds for a matchup. Only quotes genuinely fetched from a bookmaker are persisted
         or used for stale-line/surebet detection; benchmark-derived retail estimates are display-only.
         There is no fallback price: without an observed sharp benchmark nothing is compared.
+
+        A Pinnacle quote fetched in this call is the sharp benchmark; the stored one passed in
+        (`sharp_*_odds`, `sharp_captured_at`) is only a fallback when Pinnacle cannot be fetched. Quotes
+        read back from the database (stored benchmark, stored retail quotes) are shown but only compared
+        when they are at most `max_comparison_quote_age_minutes` old: comparing quotes taken hours apart
+        reports line moves as stale lines and surebets. A stored benchmark passed without a timestamp is
+        taken as current.
         """
         now = as_of_utc or datetime.now(timezone.utc)
         now_str = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         peru_time_str = (now - timedelta(hours=5)).strftime("%Y-%m-%d %H:%M PET")
 
-        # 1. Reference comparison (DISPLAY ONLY). Retail quotes derived from the benchmark are estimates:
-        #    they are never persisted and never used for stale-line or surebet detection, because a quote
-        #    computed from the benchmark can, by construction, never be "stale" against it.
         from src.ingestion.peru_sportsbooks import calculate_peru_odds_comparison
         quotes_by_book: dict[str, LiveGameOddsQuote] = {}
         derived_quotes: dict[str, LiveGameOddsQuote] = {}
         h_bench = float(sharp_home_odds) if sharp_home_odds and sharp_home_odds > 1.0 else None
         a_bench = float(sharp_away_odds) if sharp_away_odds and sharp_away_odds > 1.0 else None
         sharp_quote: LiveGameOddsQuote | None = None
+        sharp_is_comparable = False
 
-        if h_bench is not None and a_bench is not None:
-            comp = calculate_peru_odds_comparison(
-                p_home_fair=0.50,
-                p_away_fair=0.50,
-                benchmark_home_odds=h_bench,
-                benchmark_away_odds=a_bench,
-            )
-            for b_info in comp.get("books", []):
-                bid = b_info["id"]
-                if bid == "pinnacle_pe":
-                    continue
-                derived_quotes[bid] = LiveGameOddsQuote(
-                    book_id=bid,
-                    book_name=b_info["name"],
-                    home_odds=float(b_info["home_odds"]),
-                    away_odds=float(b_info["away_odds"]),
-                    captured_at=now_str,
-                    source="ESTIMATE (derived from benchmark, not observed)",
-                    is_observed=False,
-                    source_type="DERIVED",
-                )
-            # The benchmark is a copy of an already-stored observed sharp quote: it is used for comparison
-            # but never re-persisted (re-persisting would duplicate and relabel provenance).
-            sharp_quote = LiveGameOddsQuote(
-                book_id="sharp_benchmark",
-                book_name=sharp_book_name or "Sharp benchmark",
-                home_odds=h_bench,
-                away_odds=a_bench,
-                captured_at=sharp_captured_at or now_str,
-                source="Stored observed sharp quote",
-                is_observed=False,
-                source_type="OBSERVED",
-            )
-
-        # 2. Genuine live quotes fetched from accessible retail & sharp feeds.
+        # 1. Genuine live quotes fetched from accessible retail & sharp feeds.
         live_ta = self.fetch_live_teapuesto_odds(home_team, away_team, game_start_time)
         if live_ta:
             quotes_by_book["teapuesto_pe"] = live_ta
@@ -477,7 +472,8 @@ class LivePeruOddsScraper:
             quotes_by_book["betano_pe"] = live_betano
 
         live_pin = self.fetch_live_pinnacle_odds(home_team, away_team, game_start_time)
-        if live_pin and sharp_quote is None and live_pin.home_odds > 1.0 and live_pin.away_odds > 1.0:
+        if live_pin and live_pin.home_odds > 1.0 and live_pin.away_odds > 1.0:
+            sharp_is_comparable = True
             sharp_quote = LiveGameOddsQuote(
                 book_id="sharp_benchmark",
                 book_name=live_pin.book_name,
@@ -494,6 +490,52 @@ class LivePeruOddsScraper:
                 is_observed=False,
                 source_type="OBSERVED",
             )
+        elif h_bench is not None and a_bench is not None:
+            # Fallback: a copy of an already-stored observed sharp quote. It is never re-persisted
+            # (re-persisting would duplicate and relabel provenance) and is compared only while recent.
+            sharp_is_comparable = sharp_captured_at is None or self._stored_quote_is_comparable(sharp_captured_at, now)
+            sharp_quote = LiveGameOddsQuote(
+                book_id="sharp_benchmark",
+                book_name=sharp_book_name or "Sharp benchmark",
+                home_odds=h_bench,
+                away_odds=a_bench,
+                captured_at=sharp_captured_at or now_str,
+                source="Stored observed sharp quote",
+                is_observed=False,
+                source_type="OBSERVED",
+            )
+            if not sharp_is_comparable:
+                age = self._stored_quote_age_minutes(sharp_captured_at, now)
+                age_txt = f"{age:.0f} min" if age is not None else "antigüedad desconocida"
+                logger.info(
+                    f"{game_id}: benchmark sharp almacenado ({sharp_book_name}, {sharp_captured_at}, {age_txt}) "
+                    f"supera {self.max_comparison_quote_age_minutes:.0f} min; no se usa para stale lines ni surebets."
+                )
+
+        # 2. Reference comparison (DISPLAY ONLY). Retail quotes derived from the benchmark are estimates:
+        #    they are never persisted and never used for stale-line or surebet detection, because a quote
+        #    computed from the benchmark can, by construction, never be "stale" against it.
+        if sharp_quote is not None:
+            comp = calculate_peru_odds_comparison(
+                p_home_fair=0.50,
+                p_away_fair=0.50,
+                benchmark_home_odds=sharp_quote.home_odds,
+                benchmark_away_odds=sharp_quote.away_odds,
+            )
+            for b_info in comp.get("books", []):
+                bid = b_info["id"]
+                if bid == "pinnacle_pe":
+                    continue
+                derived_quotes[bid] = LiveGameOddsQuote(
+                    book_id=bid,
+                    book_name=b_info["name"],
+                    home_odds=float(b_info["home_odds"]),
+                    away_odds=float(b_info["away_odds"]),
+                    captured_at=now_str,
+                    source="ESTIMATE (derived from benchmark, not observed)",
+                    is_observed=False,
+                    source_type="DERIVED",
+                )
 
         live_ret = self.fetch_live_retabet_odds(home_team, away_team)
         if live_ret:
@@ -503,7 +545,9 @@ class LivePeruOddsScraper:
         if live_bet:
             quotes_by_book["betsson_pe"] = live_bet
 
-        # 2b. Include quotes genuinely observed and stored in DB (e.g. via Playwright scraper)
+        # 2b. Include quotes genuinely observed and stored in DB (e.g. via Playwright scraper). They are
+        #     shown, compared only while recent, and never persisted again.
+        stored_book_slugs: set[str] = set()
         if self.db is not None:
             observed_rows = self.db.fetch_all(
                 """
@@ -545,29 +589,42 @@ class LivePeruOddsScraper:
                         is_observed=True,
                         source_type="OBSERVED",
                     )
+                    stored_book_slugs.add(slug)
+
+        def _has_moneyline(q: LiveGameOddsQuote) -> bool:
+            return q.home_odds > 1.0 and q.away_odds > 1.0
+
+        ml_retail_quotes = [q for q in quotes_by_book.values() if _has_moneyline(q)]
+        # Only quotes on the board together are compared: fetched in this call, or stored and still recent.
+        comparable_retail_quotes = [
+            q
+            for slug, q in quotes_by_book.items()
+            if _has_moneyline(q)
+            and (slug not in stored_book_slugs or self._stored_quote_is_comparable(q.captured_at, now))
+        ]
+        comparison_sharp = sharp_quote if sharp_quote is not None and sharp_is_comparable and _has_moneyline(sharp_quote) else None
 
         # 3. Stale lines: observed retail quotes (having valid moneyline prices) vs observed sharp benchmark only.
         stale_opportunities: list[dict[str, Any]] = []
-        ml_retail_quotes = [q for q in quotes_by_book.values() if q.home_odds > 1.0 and q.away_odds > 1.0]
-        if sharp_quote and ml_retail_quotes:
+        if comparison_sharp and comparable_retail_quotes:
             retail_home_list = [
                 {"bookmaker": q.book_name, "decimal_odds": q.home_odds, "selection": "HOME"}
-                for q in ml_retail_quotes
+                for q in comparable_retail_quotes
             ]
             retail_away_list = [
                 {"bookmaker": q.book_name, "decimal_odds": q.away_odds, "selection": "AWAY"}
-                for q in ml_retail_quotes
+                for q in comparable_retail_quotes
             ]
             for sel, sharp_odds, retail in (
-                ("HOME", sharp_quote.home_odds, retail_home_list),
-                ("AWAY", sharp_quote.away_odds, retail_away_list),
+                ("HOME", comparison_sharp.home_odds, retail_home_list),
+                ("AWAY", comparison_sharp.away_odds, retail_away_list),
             ):
                 stale_opportunities.extend(
                     self.hunter.identify_stale_lines(
                         game_id=game_id,
                         matchday_date=now.strftime("%Y-%m-%d"),
                         sharp_line={
-                            "bookmaker": sharp_quote.book_name,
+                            "bookmaker": comparison_sharp.book_name,
                             "market": "moneyline",
                             "selection": sel,
                             "decimal_odds": sharp_odds,
@@ -577,8 +634,8 @@ class LivePeruOddsScraper:
                     )
                 )
 
-        # 4. Surebets: only across observed quotes with valid moneyline prices.
-        observed_pool = ml_retail_quotes + ([sharp_quote] if sharp_quote and sharp_quote.home_odds > 1.0 and sharp_quote.away_odds > 1.0 else [])
+        # 4. Best observed prices (display) and surebets (only across comparable observed quotes).
+        observed_pool = ml_retail_quotes + ([sharp_quote] if sharp_quote and _has_moneyline(sharp_quote) else [])
         best_h: LiveGameOddsQuote | None = None
         best_a: LiveGameOddsQuote | None = None
         surebet_info: dict[str, Any] | None = None
@@ -587,22 +644,27 @@ class LivePeruOddsScraper:
             best_h = max(observed_pool, key=lambda q: q.home_odds)
             best_a = max(observed_pool, key=lambda q: q.away_odds)
             inv_sum = (1.0 / best_h.home_odds) + (1.0 / best_a.away_odds)
-            if inv_sum < 0.999 and best_h.book_name != best_a.book_name:
+        comparable_pool = comparable_retail_quotes + ([comparison_sharp] if comparison_sharp else [])
+        if len(comparable_pool) >= 2:
+            arb_h = max(comparable_pool, key=lambda q: q.home_odds)
+            arb_a = max(comparable_pool, key=lambda q: q.away_odds)
+            arb_inv_sum = (1.0 / arb_h.home_odds) + (1.0 / arb_a.away_odds)
+            if arb_inv_sum < 0.999 and arb_h.book_name != arb_a.book_name:
                 surebet_info = self.hunter.compute_surebet_arbitrage(
                     game_id=game_id,
                     matchday_date=now.strftime("%Y-%m-%d"),
-                    book_a=best_h.book_name,
+                    book_a=arb_h.book_name,
                     selection_a=f"{home_team} (Local)",
-                    odds_a=best_h.home_odds,
-                    book_b=best_a.book_name,
+                    odds_a=arb_h.home_odds,
+                    book_b=arb_a.book_name,
                     selection_b=f"{away_team} (Visita)",
-                    odds_b=best_a.away_odds,
+                    odds_b=arb_a.away_odds,
                     total_investment_pen=min(self.bankroll_pen, 1.00),
                 )
 
         # 5. Persist only genuinely fetched quotes (retail + live Pinnacle sharp feed if newly fetched)
         if self.db:
-            to_persist = dict(quotes_by_book)
+            to_persist = {slug: q for slug, q in quotes_by_book.items() if slug not in stored_book_slugs}
             if live_pin and live_pin.is_observed:
                 to_persist["pinnacle_live"] = live_pin
             self._persist_quotes_to_db(game_id, to_persist, now_str, include_player_props=include_player_props)
