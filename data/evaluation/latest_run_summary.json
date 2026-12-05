@@ -1,0 +1,567 @@
+{
+  "cycle_type": "INCREMENTAL_CLOUD_AUTO_CYCLE",
+  "mode": "pregame",
+  "timestamp_utc": "2026-12-05T19:15:31Z",
+  "run_manifest_id": "RUN_20261205T191531Z_2BD6A4EF",
+  "run_manifest": {
+    "run_id": "RUN_20261205T191531Z_2BD6A4EF",
+    "commit_sha": "a72b834e04344d8c753dd27aae610907a7065a85",
+    "model_version_id": "model_f_ensemble_v9",
+    "ensemble_version": "model_f_ensemble_v9",
+    "submodel_versions": {
+      "model_a": "model_a_baseline_v1",
+      "model_b": "model_b_elo_v8",
+      "model_c": "model_c_point_margin_v9",
+      "model_d": "model_d_total_points_v9",
+      "model_e": "model_e_lightgbm_v9",
+      "model_g": "model_g_ml_montecarlo_v9",
+      "model_h": "model_h_ridge_rapm_v9"
+    },
+    "config_hash": "55ded746521566188d95daae92636ec70c00d75e32408e8036b53bda2289bebd",
+    "config_version": "model_f_ensemble_v9",
+    "data_cutoff_utc": "2026-12-05T02:30:00Z",
+    "calibrators": {
+      "moneyline": {
+        "method": "logistic",
+        "sample_size": 54,
+        "venn_abers_fitted": false
+      },
+      "total_points": {
+        "method": "logistic",
+        "sample_size": 54,
+        "venn_abers_fitted": false,
+        "fallback_active": false,
+        "line_bands": {
+          "<=215.0": {
+            "sample_size": 6,
+            "empirical_over_rate": 0.6667,
+            "mean_raw_prob": 0.5628,
+            "brier_score": 0.23005
+          },
+          "215.5-225.0": {
+            "sample_size": 26,
+            "empirical_over_rate": 0.4231,
+            "mean_raw_prob": 0.5251,
+            "brier_score": 0.26191
+          },
+          "225.5-235.0": {
+            "sample_size": 18,
+            "empirical_over_rate": 0.2778,
+            "mean_raw_prob": 0.4841,
+            "brier_score": 0.24265
+          },
+          ">235.0": {
+            "sample_size": 4,
+            "empirical_over_rate": 0.25,
+            "mean_raw_prob": 0.4505,
+            "brier_score": 0.23646
+          }
+        }
+      },
+      "spread": {
+        "method": "logistic",
+        "sample_size": 54,
+        "venn_abers_fitted": false,
+        "fallback_active": false
+      }
+    }
+  },
+  "database_role": {
+    "active_role": "PRODUCTION_STATE_LIVE",
+    "db_path": "/home/runner/work/nba-betting-intelligence/nba-betting-intelligence/data/nba_intelligence.sqlite3",
+    "live_source_of_truth": "origin/state-live:data/nba_intelligence.sqlite3.gz",
+    "main_branch_db_policy": "FROZEN_CI_BASELINE"
+  },
+  "ingested_dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "closing_lines_promoted": 0,
+  "official_injury_report_games": 3,
+  "bets_settled_in_cycle": 0,
+  "shadow_settled_in_cycle": 0,
+  "new_bets_placed_in_cycle": 0,
+  "predictions_generated": 34,
+  "active_calibration_methods": {
+    "moneyline": "logistic",
+    "total_points": "logistic",
+    "spread": "logistic"
+  },
+  "totals_calibration_diagnostics": {
+    "sample_size": 54,
+    "fallback_active": false,
+    "line_bands": {
+      "<=215.0": {
+        "sample_size": 6,
+        "empirical_over_rate": 0.6667,
+        "mean_raw_prob": 0.5628,
+        "brier_score": 0.23005
+      },
+      "215.5-225.0": {
+        "sample_size": 26,
+        "empirical_over_rate": 0.4231,
+        "mean_raw_prob": 0.5251,
+        "brier_score": 0.26191
+      },
+      "225.5-235.0": {
+        "sample_size": 18,
+        "empirical_over_rate": 0.2778,
+        "mean_raw_prob": 0.4841,
+        "brier_score": 0.24265
+      },
+      ">235.0": {
+        "sample_size": 4,
+        "empirical_over_rate": 0.25,
+        "mean_raw_prob": 0.4505,
+        "brier_score": 0.23646
+      }
+    }
+  },
+  "props_parlays_status": {
+    "allow_player_props_betting": false,
+    "allow_parlays": false,
+    "executed": false,
+    "placed_parlays_count": 0
+  },
+  "shadow_ledger": {
+    "total_candidates": 423,
+    "pending": 12,
+    "settled": 411,
+    "won": 192,
+    "lost": 219,
+    "push": 0,
+    "unit_profit_1u": -28.5432,
+    "unit_roi_pct": -6.94,
+    "mean_clv_pct": -2.738,
+    "clv_beat_close_rate": 0.2568,
+    "clv_sample_size": 74,
+    "clv_scope": "eligible_positive_ev_line_adjusted",
+    "clv_evidence": {
+      "n": 42,
+      "n_signals": 74,
+      "independent_unit": "game",
+      "mean_clv_pct": -2.327,
+      "ci95_pct": [
+        -3.721,
+        -0.933
+      ],
+      "std_clv_pct": 4.474,
+      "verdict": "NO_EDGE",
+      "target_clv_pct": 1.0,
+      "signals_needed_for_target": 158
+    },
+    "by_rejection_reason": {
+      "MODEL_MARKET_DISAGREEMENT": {
+        "total": 21,
+        "settled": 16,
+        "won": 7,
+        "lost": 9,
+        "unit_profit": 1.5826
+      },
+      "EV_BELOW_THRESHOLD": {
+        "total": 274,
+        "settled": 270,
+        "won": 121,
+        "lost": 149,
+        "unit_profit": -35.9374
+      },
+      "CONFORMAL_UNCERTAINTY_TOO_WIDE": {
+        "total": 39,
+        "settled": 36,
+        "won": 16,
+        "lost": 20,
+        "unit_profit": -5.9146
+      },
+      "EXCESSIVE_LONGSHOT_VARIANCE": {
+        "total": 14,
+        "settled": 14,
+        "won": 5,
+        "lost": 9,
+        "unit_profit": 7.9
+      },
+      "CORRELATED_GAME_EXPOSURE": {
+        "total": 5,
+        "settled": 5,
+        "won": 5,
+        "lost": 0,
+        "unit_profit": 4.5423
+      },
+      "QUALIFIED_POSITIVE_EV": {
+        "total": 13,
+        "settled": 13,
+        "won": 10,
+        "lost": 3,
+        "unit_profit": 3.0322
+      },
+      "KELLY_STAKE_BELOW_MINIMUM": {
+        "total": 51,
+        "settled": 51,
+        "won": 26,
+        "lost": 25,
+        "unit_profit": -0.7715
+      },
+      "ADVERSE_SHARP_STEAM_MOVE": {
+        "total": 1,
+        "settled": 1,
+        "won": 1,
+        "lost": 0,
+        "unit_profit": 0.6711
+      },
+      "MARKET_CAP_REACHED": {
+        "total": 5,
+        "settled": 5,
+        "won": 1,
+        "lost": 4,
+        "unit_profit": -3.6479
+      }
+    }
+  },
+  "bankroll_state": {
+    "initial_bankroll_pen": 100.0,
+    "settled_bankroll_pen": 97.8495,
+    "cumulative_net_profit_pen": -2.1505,
+    "pending_exposure_pen": 0,
+    "available_balance_pen": 97.8495,
+    "settled_bets_count": 41,
+    "pending_bets_count": 0
+  },
+  "sub_bankroll_state": {
+    "initial_bankroll_pen": 50.0,
+    "settled_bankroll_pen": 50.0,
+    "pending_exposure_pen": 0,
+    "available_balance_pen": 50.0,
+    "cumulative_net_profit_pen": 0.0,
+    "roi_pct": 0.0,
+    "settled_parlays_count": 2.0,
+    "pending_parlays_count": 0.0
+  },
+  "audit_verdict": "REMAIN_IN_PAPER_TRADING",
+  "financial_and_statistical_summary": {
+    "initial_bankroll_pen": 100.0,
+    "current_settled_bankroll_pen": 97.8495,
+    "net_profit_pen": -2.1505,
+    "roi_pct": -3.7834,
+    "yield_pct": -3.7834,
+    "settled_bets_count": 41,
+    "won_count": 22,
+    "lost_count": 19,
+    "push_count": 0,
+    "max_drawdown_pen": 9.2408,
+    "active_model_version_id": "model_f_ensemble_v9",
+    "calibration_evaluation_source": "DB_OBSERVED_PREDICTIONS_M012",
+    "by_model_version": {
+      "model_f_ensemble_v9": {
+        "model_version_id": "model_f_ensemble_v9",
+        "is_active": true,
+        "predictions_count": 1091,
+        "final_game_predictions": 983,
+        "has_m012_cal_probs": true,
+        "m012_cal_probs_count": 1091,
+        "final_with_m012_cal_probs_count": 983,
+        "settled_bets_count": 1,
+        "first_emitted_at": "2026-11-27T17:01:45Z",
+        "last_emitted_at": "2026-12-05T19:15:31Z"
+      },
+      "model_f_ensemble_v8": {
+        "model_version_id": "model_f_ensemble_v8",
+        "is_active": false,
+        "predictions_count": 2028,
+        "final_game_predictions": 2028,
+        "has_m012_cal_probs": true,
+        "m012_cal_probs_count": 1864,
+        "final_with_m012_cal_probs_count": 1864,
+        "settled_bets_count": 15,
+        "first_emitted_at": "2026-11-07T23:20:56Z",
+        "last_emitted_at": "2026-11-27T04:14:47Z"
+      },
+      "model_f_ensemble_v4": {
+        "model_version_id": "model_f_ensemble_v4",
+        "is_active": false,
+        "predictions_count": 215,
+        "final_game_predictions": 215,
+        "has_m012_cal_probs": false,
+        "m012_cal_probs_count": 0,
+        "final_with_m012_cal_probs_count": 0,
+        "settled_bets_count": 3,
+        "first_emitted_at": "2026-11-05T22:49:56Z",
+        "last_emitted_at": "2026-11-07T21:14:28Z"
+      },
+      "model_f_ensemble_v3": {
+        "model_version_id": "model_f_ensemble_v3",
+        "is_active": false,
+        "predictions_count": 184,
+        "final_game_predictions": 184,
+        "has_m012_cal_probs": false,
+        "m012_cal_probs_count": 0,
+        "final_with_m012_cal_probs_count": 0,
+        "settled_bets_count": 13,
+        "first_emitted_at": "2026-10-31T01:14:34Z",
+        "last_emitted_at": "2026-11-05T22:43:53Z"
+      },
+      "model_f_ensemble_v2": {
+        "model_version_id": "model_f_ensemble_v2",
+        "is_active": false,
+        "predictions_count": 64,
+        "final_game_predictions": 64,
+        "has_m012_cal_probs": false,
+        "m012_cal_probs_count": 0,
+        "final_with_m012_cal_probs_count": 0,
+        "settled_bets_count": 9,
+        "first_emitted_at": "2026-10-29T00:44:04Z",
+        "last_emitted_at": "2026-10-29T22:41:49Z"
+      }
+    },
+    "overall_brier_score": 0.246466,
+    "baseline_brier_score": 0.257054,
+    "overall_log_loss": 0.687396,
+    "market_brier_score": 0.245832,
+    "model_brier_on_market_subset": 0.246466,
+    "market_comparison_sample_size": 54,
+    "history_integrity": {
+      "missing_rows_total": 0,
+      "missing_rows_by_table": {
+        "predictions": 0,
+        "simulated_bets": 0,
+        "odds_snapshots": 0,
+        "decision_log": 0,
+        "player_prop_picks": 0,
+        "bankroll_ledger": 0,
+        "sniper_alerts": 0
+      },
+      "examples": {}
+    },
+    "baseline_log_loss": 0.710406,
+    "mean_clv_pct": -2.6046,
+    "clv_governor_factor": 1.0,
+    "by_market": {
+      "moneyline": {
+        "settled_count": 28,
+        "won": 16,
+        "lost": 12,
+        "push": 0,
+        "net_profit_pen": 0.576,
+        "roi_pct": 1.4121
+      },
+      "total_points": {
+        "settled_count": 12,
+        "won": 5,
+        "lost": 7,
+        "push": 0,
+        "net_profit_pen": -3.772,
+        "roi_pct": -25.3154
+      },
+      "spread": {
+        "settled_count": 1,
+        "won": 1,
+        "lost": 0,
+        "push": 0,
+        "net_profit_pen": 1.0455,
+        "roi_pct": 90.913
+      }
+    },
+    "shadow_ledger": {
+      "total_candidates": 423,
+      "pending": 12,
+      "settled": 411,
+      "won": 192,
+      "lost": 219,
+      "push": 0,
+      "unit_profit_1u": -28.5432,
+      "unit_roi_pct": -6.94,
+      "mean_clv_pct": -2.738,
+      "clv_beat_close_rate": 0.2568,
+      "clv_sample_size": 74,
+      "clv_scope": "eligible_positive_ev_line_adjusted",
+      "clv_evidence": {
+        "n": 42,
+        "n_signals": 74,
+        "independent_unit": "game",
+        "mean_clv_pct": -2.327,
+        "ci95_pct": [
+          -3.721,
+          -0.933
+        ],
+        "std_clv_pct": 4.474,
+        "verdict": "NO_EDGE",
+        "target_clv_pct": 1.0,
+        "signals_needed_for_target": 158
+      },
+      "by_rejection_reason": {
+        "MODEL_MARKET_DISAGREEMENT": {
+          "total": 21,
+          "settled": 16,
+          "won": 7,
+          "lost": 9,
+          "unit_profit": 1.5826
+        },
+        "EV_BELOW_THRESHOLD": {
+          "total": 274,
+          "settled": 270,
+          "won": 121,
+          "lost": 149,
+          "unit_profit": -35.9374
+        },
+        "CONFORMAL_UNCERTAINTY_TOO_WIDE": {
+          "total": 39,
+          "settled": 36,
+          "won": 16,
+          "lost": 20,
+          "unit_profit": -5.9146
+        },
+        "EXCESSIVE_LONGSHOT_VARIANCE": {
+          "total": 14,
+          "settled": 14,
+          "won": 5,
+          "lost": 9,
+          "unit_profit": 7.9
+        },
+        "CORRELATED_GAME_EXPOSURE": {
+          "total": 5,
+          "settled": 5,
+          "won": 5,
+          "lost": 0,
+          "unit_profit": 4.5423
+        },
+        "QUALIFIED_POSITIVE_EV": {
+          "total": 13,
+          "settled": 13,
+          "won": 10,
+          "lost": 3,
+          "unit_profit": 3.0322
+        },
+        "KELLY_STAKE_BELOW_MINIMUM": {
+          "total": 51,
+          "settled": 51,
+          "won": 26,
+          "lost": 25,
+          "unit_profit": -0.7715
+        },
+        "ADVERSE_SHARP_STEAM_MOVE": {
+          "total": 1,
+          "settled": 1,
+          "won": 1,
+          "lost": 0,
+          "unit_profit": 0.6711
+        },
+        "MARKET_CAP_REACHED": {
+          "total": 5,
+          "settled": 5,
+          "won": 1,
+          "lost": 4,
+          "unit_profit": -3.6479
+        }
+      }
+    }
+  },
+  "sources_info": {
+    "espn_public_api": {
+      "reachable": true,
+      "events_found_today": 2,
+      "includes_draftkings_pregame_odds": true
+    },
+    "nba_official_injury_report": {
+      "reachable": true,
+      "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_02_00PM.pdf",
+      "players_listed": 24
+    },
+    "sportradar_api": {
+      "credentials_configured": true,
+      "status": "CONFIGURED_RATE_LIMITED"
+    },
+    "nba_com_stats": {
+      "direct_http_status": "FILTERED_BY_AKAMAI_TLS_WITHOUT_BROWSER_SESSION",
+      "historical_odds_included": false
+    },
+    "playwright": {
+      "playwright_python_installed": true,
+      "browser_binaries_installed": false,
+      "browserbase_cli_installed": true,
+      "browserbase_api_key_configured": true,
+      "browserbase_mode": "REMOTE_CLOUD_CDP",
+      "extracted_at": "2026-12-05T19:15:34Z",
+      "anti_bot_bypass_enabled": false,
+      "status": "READY_FOR_BROWSER_INSTALL"
+    }
+  },
+  "visual_context": {
+    "pixelrag_installed": true,
+    "external_mcp_server_installed": false,
+    "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 34 docs indexed)",
+    "playwright_engine_used": "BROWSERBASE_CLOUD_CDP",
+    "indexed_documents_count": 34,
+    "top_retrieved_context": [
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Luguentz Dort G Dec 8 Day-To-Day Dec 5: Dort (shoulder) won't return to Friday's game against the 76ers.",
+        "relevance_score": 0.4197,
+        "captured_at": "2026-12-05T19:15:35Z"
+      },
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Nae'Qwan Tomlin F Dec 15 Out Nov 30: Tomlin was recently re-evaluated, with imaging revealing no significant improvement in the back injury.",
+        "relevance_score": 0.0675,
+        "captured_at": "2026-12-05T19:15:35Z"
+      },
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Evan Mobley C Dec 10 Out Nov 30: Mobley (toe) has been cleared for full basketball activities and is expected to progress toward a return to play over the next 1-2 weeks.",
+        "relevance_score": 0.0541,
+        "captured_at": "2026-12-05T19:15:35Z"
+      },
+      {
+        "source": "espn_nba_news_feed",
+        "snippet": "Victor Wembanyama calls Spurs' starting five NBA's best after scoring 40 in win. Victor Wembanyama believes the Spurs have \"the best lineup in the NBA\" after he scored 40 points in Friday night's 129-122 win in the NBA C",
+        "relevance_score": 0.0473,
+        "captured_at": "2026-12-05T16:56:27Z"
+      },
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Dereck Lively II C Dec 14 Out Nov 29: Lively (foot) has been ruled out for Monday's game against Boston.",
+        "relevance_score": 0.0,
+        "captured_at": "2026-12-05T19:15:35Z"
+      },
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Sergio de Larrea F Dec 14 Out Nov 26: De Larrea (knee) is out for Friday's game against the Suns.",
+        "relevance_score": 0.0,
+        "captured_at": "2026-12-05T19:15:35Z"
+      },
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Marcus Sasser G Dec 14 Out Dec 4: Sasser (leg) won't play Friday against the Spurs.",
+        "relevance_score": 0.0,
+        "captured_at": "2026-12-05T19:15:35Z"
+      },
+      {
+        "source": "browserbase_cloud_espn_injuries_table",
+        "snippet": "Norchad Omier C Jan 13 Out Dec 1: Omier has agreed to a two-way contract with the Timberwolves, Michael Scotto of HoopsHype.com reports.",
+        "relevance_score": 0.0,
+        "captured_at": "2026-12-05T19:15:35Z"
+      }
+    ],
+    "mode_used": "NATIVE_PLAYWRIGHT_TABULAR_RAG_AND_STRUCTURED_CROSSCHECK",
+    "direct_betting_probabilities_emitted": false,
+    "confidence_score": 0.95,
+    "limitations_documented": "No existe servidor MCP externo 'PixelRAG' en mcp_config.json; por ello opera el motor nativo Visual/Tabular RAG (Playwright Chromium DOM + TF-IDF Vector Index) contrastado contra ESPN API."
+  },
+  "environment_status": {
+    "python_version": "CPython 3.12 (uv cloud/local runner)",
+    "model_version_id": "model_f_ensemble_v9",
+    "run_manifest_id": "RUN_20261205T191531Z_2BD6A4EF",
+    "commit_sha": "a72b834e04344d8c753dd27aae610907a7065a85",
+    "config_hash": "55ded746521566188d95daae92636ec70c00d75e32408e8036b53bda2289bebd",
+    "database_role": {
+      "active_role": "PRODUCTION_STATE_LIVE",
+      "db_path": "/home/runner/work/nba-betting-intelligence/nba-betting-intelligence/data/nba_intelligence.sqlite3",
+      "live_source_of_truth": "origin/state-live:data/nba_intelligence.sqlite3.gz",
+      "main_branch_db_policy": "FROZEN_CI_BASELINE"
+    },
+    "peru_scraper_policy": "PUBLIC_READONLY_JSON_API_NO_ANTIBOT_BYPASS",
+    "sportradar_status": "CONFIGURED_RATE_LIMITED",
+    "nba_stats_status": "FILTERED_BY_AKAMAI_TLS_WITHOUT_BROWSER_SESSION",
+    "playwright_status": "READY_FOR_BROWSER_INSTALL",
+    "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 34 docs indexed)",
+    "obsidian_vault_path": "/home/runner/work/nba-betting-intelligence/nba-betting-intelligence/NBA"
+  }
+}
