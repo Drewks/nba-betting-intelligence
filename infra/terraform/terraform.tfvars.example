@@ -1,0 +1,8 @@
+# Copy to `terraform.tfvars` (gitignored) and populate with your GCP Project ID.
+project_id          = "your-gcp-project-id"
+region              = "us-central1"
+github_repository   = "Drewks/nba-betting-intelligence"
+cloud_sql_tier      = "db-g1-small"   # Zonal ~$35/mo; set cloud_sql_enable_ha = true for Regional HA ~$180/mo
+cloud_sql_enable_ha = false
+billing_account_id  = ""              # Optional: XXXXXX-XXXXXX-XXXXXX to attach 50%/80%/100% alerts
+monthly_budget_usd  = 300

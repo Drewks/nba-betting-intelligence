@@ -86,10 +86,16 @@ def _resolve_shadow_clv_pct(
     """
     Computes line-movement-adjusted CLV against current observed closing lines when available
     (without mutating immutable settled rows), falling back to stored `clv_pct` otherwise.
+    Preserves real large closing moves (`clv_raw_pct`); only extreme quote mismatches (`is_outlier`)
+    are winsorized rather than silently dropped to `None`.
     """
     clv_info = compute_bet_clv(row, closing_index, row.get("odds_provider"))
     if clv_info is not None:
-        return None if clv_info["is_outlier"] else float(clv_info["clv_ev_pct"])
+        return (
+            float(clv_info["clv_winsorized_pct"])
+            if clv_info["is_outlier"]
+            else float(clv_info["clv_raw_pct"])
+        )
     stored = row.get("clv_pct")
     return float(stored) if stored is not None else None
 
@@ -268,7 +274,7 @@ def settle_pending_shadow_candidates(db: Any, settled_at: str | None = None) -> 
         clv_info = compute_bet_clv(row, closing_index, row.get("odds_provider"))
         close_fair = float(clv_info["p_close_fair"]) if clv_info else None
         close_odds = round(1.0 / close_fair, 4) if (close_fair and close_fair > 0.0) else None
-        clv_pct = float(clv_info["clv_ev_pct"]) if (clv_info and not clv_info["is_outlier"]) else None
+        clv_pct = float(clv_info["clv_raw_pct"]) if clv_info is not None else None
         ts = row.get("result_recorded_at") or now_str
 
         with db.connect() as conn:
@@ -287,6 +293,9 @@ def settle_pending_shadow_candidates(db: Any, settled_at: str | None = None) -> 
                 "status": outcome_status,
                 "hypothetical_unit_profit": unit_profit,
                 "clv_pct": clv_pct,
+                "clv_winsorized_pct": float(clv_info["clv_winsorized_pct"]) if clv_info else None,
+                "clv_shock_alert": bool(clv_info["clv_shock_alert"]) if clv_info else False,
+                "alert_code": clv_info["alert_code"] if clv_info else None,
             }
         )
     return settled_out

@@ -156,6 +156,8 @@ class CLVGovernorConfig:
     positive_alpha_threshold: float = 2.0
     positive_alpha_factor: float = 1.10
     neutral_factor: float = 1.00
+    winsor_limit_pct: float = 15.0
+    shock_alert_threshold_pct: float = 10.0
 
 
 @dataclass(frozen=True)
@@ -476,6 +478,18 @@ def _parse_clv_governor(data: Any) -> CLVGovernorConfig:
         positive_alpha_threshold=float(data.get("positive_alpha_threshold", default.positive_alpha_threshold)),
         positive_alpha_factor=float(data.get("positive_alpha_factor", default.positive_alpha_factor)),
         neutral_factor=float(data.get("neutral_factor", default.neutral_factor)),
+        winsor_limit_pct=_in_range(
+            "clv_governor.winsor_limit_pct",
+            data.get("winsor_limit_pct", default.winsor_limit_pct),
+            5.0,
+            50.0,
+        ),
+        shock_alert_threshold_pct=_in_range(
+            "clv_governor.shock_alert_threshold_pct",
+            data.get("shock_alert_threshold_pct", default.shock_alert_threshold_pct),
+            2.0,
+            50.0,
+        ),
     )
 
 

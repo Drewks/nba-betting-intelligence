@@ -1,0 +1,106 @@
+name: GCP Phase 0 — Build Worker & Run VPC DB Migration (OIDC)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Action to execute"
+        required: true
+        default: "build_only"
+        type: choice
+        options:
+          - build_only
+          - deploy_worker
+          - run_db_migrate_dry_run
+          - run_db_migrate_live
+      gcs_snapshot_uri:
+        description: "Optional gs://<project>-nba-bronze/.../nba_intelligence.sqlite3.gz (defaults to staging origin/state-live)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  GCP_REGION: us-central1
+
+jobs:
+  gcp-phase0:
+    name: Build & Deploy via GitHub OIDC (WIF)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate GCP OIDC configuration
+        run: |
+          if [ -z "${{ vars.GCP_PROJECT_ID }}" ] || [ -z "${{ vars.GCP_WIF_PROVIDER }}" ] || [ -z "${{ vars.GCP_OIDC_SERVICE_ACCOUNT }}" ]; then
+            echo "::error::Configure repository variables GCP_PROJECT_ID, GCP_WIF_PROVIDER, and GCP_OIDC_SERVICE_ACCOUNT from `terraform output` first."
+            exit 1
+          fi
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation (zero JSON keys)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_OIDC_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
+
+      - name: Build and push NBA Worker container image
+        env:
+          IMAGE_URI: "${{ env.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/nba-intel/nba-worker:${{ github.sha }}"
+        run: |
+          docker build -f infra/docker/Dockerfile.worker -t "${IMAGE_URI}" .
+          docker push "${IMAGE_URI}"
+          echo "IMAGE_URI=${IMAGE_URI}" >> "$GITHUB_ENV"
+
+      - name: Stage origin/state-live snapshot to GCS Bronze (when no gcs_snapshot_uri provided)
+        if: ${{ inputs.action == 'run_db_migrate_dry_run' || inputs.action == 'run_db_migrate_live' }}
+        run: |
+          if [ -n "${{ inputs.gcs_snapshot_uri }}" ]; then
+            echo "SNAPSHOT_URI=${{ inputs.gcs_snapshot_uri }}" >> "$GITHUB_ENV"
+          else
+            git fetch --depth=1 origin state-live
+            TS="$(date -u +%Y%m%dT%H%M%SZ)"
+            git show origin/state-live:data/nba_intelligence.sqlite3.gz > "/tmp/state-live-${TS}.sqlite3.gz"
+            DEST="gs://${{ vars.GCP_PROJECT_ID }}-nba-bronze/migration-staging/nba_intelligence-${TS}.sqlite3.gz"
+            gcloud storage cp "/tmp/state-live-${TS}.sqlite3.gz" "${DEST}"
+            echo "SNAPSHOT_URI=${DEST}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Deploy Cloud Run v2 Worker (SIMULATION_ONLY=true)
+        if: ${{ inputs.action == 'deploy_worker' }}
+        run: |
+          gcloud run services update nba-worker \
+            --region="${GCP_REGION}" \
+            --image="${IMAGE_URI}" \
+            --update-env-vars="SIMULATION_ONLY=true"
+
+      - name: Run VPC DB Migration Job (Dry-Run Parity Audit)
+        if: ${{ inputs.action == 'run_db_migrate_dry_run' }}
+        run: |
+          gcloud run jobs update nba-db-migrate \
+            --region="${GCP_REGION}" \
+            --image="${IMAGE_URI}" \
+            --args="scripts/migrate_sqlite_to_postgres.py,--gcs-uri,${SNAPSHOT_URI},--dry-run"
+          gcloud run jobs execute nba-db-migrate --region="${GCP_REGION}" --wait
+
+      - name: Run VPC DB Migration Job (Atomic Live Cutover + Cent-Exact Parity)
+        if: ${{ inputs.action == 'run_db_migrate_live' }}
+        run: |
+          gcloud run jobs update nba-db-migrate \
+            --region="${GCP_REGION}" \
+            --image="${IMAGE_URI}" \
+            --args="scripts/migrate_sqlite_to_postgres.py,--gcs-uri,${SNAPSHOT_URI}"
+          gcloud run jobs execute nba-db-migrate --region="${GCP_REGION}" --wait
