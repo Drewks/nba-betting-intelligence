@@ -87,6 +87,8 @@ risk_management:                     # AGENTS.md section 2 (paper_trading_manage
     positive_alpha_threshold: 2.0
     positive_alpha_factor: 1.10
     neutral_factor: 1.00
+    winsor_limit_pct: 15.0
+    shock_alert_threshold_pct: 10.0
 
   # Conformal Uncertainty & Steam Modulators
   risk_modulators:

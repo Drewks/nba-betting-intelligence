@@ -4,17 +4,26 @@ Closing Line Value (CLV) measured in probability space against the de-vigged clo
 Definition (per settled bet):
     p_close_fair = de-vigged probability of the bet's selection at the closing line (Shin method when
                    the two-way closing pair is available; otherwise the gross 1/O).
-    clv_ev_pct   = 100 * (bet_decimal_odds * p_close_fair - 1)
+    clv_raw_pct  = 100 * (bet_decimal_odds * p_close_fair - 1)
 i.e. the expected value of the bet if the closing fair price were the truth. Positive = we got a price
 better than the fair close.
 
-Closing reference priority: an observed Pinnacle close > the bet's own provider close > any observed close.
-Values with |clv_ev_pct| > OUTLIER_THRESHOLD_PCT are treated as data errors (mismatched lines/books):
-they are excluded from the mean and counted, never silently averaged in.
+Audit & Governor Semantics (Phase 0 remediation):
+- Closing reference priority: an observed Pinnacle close > the bet's own provider close > any observed close.
+- `clv_raw_pct` (also exposed as `clv_ev_pct`) is ALWAYS preserved as immutable audit truth and is never
+  silently nulled out by threshold clipping (fixes the 2026-12-03 `-20.30%` Pinnacle shock blindspot).
+- Any move with `|clv_raw_pct| > CLV_SHOCK_ALERT_PCT` (10.0%) sets `clv_shock_alert = True` and
+  `alert_code = "CLV_SHOCK_ALERT"` with `shock_direction` (`"ADVERSE"` | `"FAVORABLE"`).
+- Inside `get_recent_clv_governor_factor`, every bet with an observed closing line enters the governor
+  after symmetric winsorization to `[-CLV_GOVERNOR_WINSOR_PCT, +CLV_GOVERNOR_WINSOR_PCT]` (`±15.0%`),
+  so catastrophic adverse shocks immediately protect the bankroll instead of being dropped.
+- Only extreme price mismatches (`|clv_raw_pct| > OUTLIER_THRESHOLD_PCT`, 35.0%) are flagged as
+  `is_outlier = True` for summary diagnostic separation while still remaining visible in `mean_clv_raw_pct`.
 """
 
 from __future__ import annotations
 
+import logging
 from statistics import NormalDist
 from typing import Any
 
@@ -22,10 +31,20 @@ import numpy as np
 
 from src.prediction.ev_calculator import calculate_implied_prob_gross, devig_shin
 
-OUTLIER_THRESHOLD_PCT = 15.0
+logger = logging.getLogger(__name__)
+
+CLV_SHOCK_ALERT_PCT = 10.0
+CLV_GOVERNOR_WINSOR_PCT = 15.0
+OUTLIER_THRESHOLD_PCT = 35.0
 TOTALS_SCORE_STD = 18.0
 SPREAD_MARGIN_STD = 12.0
 _STD_NORMAL = NormalDist(0.0, 1.0)
+
+
+def winsorize_clv(clv_raw_pct: float, limit_pct: float = CLV_GOVERNOR_WINSOR_PCT) -> float:
+    """Symmetrically clamps a raw CLV percentage into `[-abs(limit_pct), +abs(limit_pct)]`."""
+    bound = abs(float(limit_pct))
+    return round(float(np.clip(float(clv_raw_pct), -bound, bound)), 4)
 
 
 def _key(row: dict[str, Any]) -> tuple[str, str, str]:
@@ -85,6 +104,9 @@ def compute_bet_clv(
     bet: dict[str, Any],
     closing_index: dict[tuple[str, str, str], list[dict[str, Any]]],
     bet_provider: str | None = None,
+    *,
+    winsor_limit_pct: float = CLV_GOVERNOR_WINSOR_PCT,
+    shock_alert_pct: float = CLV_SHOCK_ALERT_PCT,
 ) -> dict[str, Any] | None:
     close = _pick_close(closing_index.get(_key(bet), []), bet_provider)
     if close is None:
@@ -112,16 +134,28 @@ def compute_bet_clv(
     if abs(line_delta_pts) > 0.0:
         method = f"{method}_line_adjusted"
 
-    clv_ev_pct = 100.0 * (float(bet["decimal_odds"]) * float(p_close_fair) - 1.0)
+    clv_raw = round(100.0 * (float(bet["decimal_odds"]) * float(p_close_fair) - 1.0), 4)
+    clv_winsor = winsorize_clv(clv_raw, limit_pct=winsor_limit_pct)
+    shock_bound = abs(float(shock_alert_pct))
+    is_shock = abs(clv_raw) > shock_bound
+    shock_direction: str | None = None
+    if is_shock:
+        shock_direction = "ADVERSE" if clv_raw < 0.0 else "FAVORABLE"
+
     return {
         "bet_id": bet.get("bet_id"),
         "closing_provider": close.get("provider"),
         "closing_line_value": close_lv,
         "line_delta_pts": line_delta_pts,
         "p_close_fair": round(float(p_close_fair), 6),
-        "clv_ev_pct": round(clv_ev_pct, 4),
+        "clv_raw_pct": clv_raw,
+        "clv_ev_pct": clv_raw,
+        "clv_winsorized_pct": clv_winsor,
+        "clv_shock_alert": is_shock,
+        "alert_code": "CLV_SHOCK_ALERT" if is_shock else None,
+        "shock_direction": shock_direction,
         "method": method,
-        "is_outlier": abs(clv_ev_pct) > OUTLIER_THRESHOLD_PCT,
+        "is_outlier": abs(clv_raw) > OUTLIER_THRESHOLD_PCT,
     }
 
 
@@ -129,22 +163,56 @@ def summarize_clv(
     settled_bets: list[dict[str, Any]],
     closing_rows: list[dict[str, Any]],
     bet_providers: dict[str, str] | None = None,
+    *,
+    winsor_limit_pct: float = CLV_GOVERNOR_WINSOR_PCT,
+    shock_alert_pct: float = CLV_SHOCK_ALERT_PCT,
 ) -> dict[str, Any]:
     closing_index = index_closing_rows(closing_rows)
     providers = bet_providers or {}
     per_bet = []
     for b in settled_bets:
-        rec = compute_bet_clv(b, closing_index, providers.get(str(b.get("prediction_id"))))
+        rec = compute_bet_clv(
+            b,
+            closing_index,
+            providers.get(str(b.get("prediction_id"))),
+            winsor_limit_pct=winsor_limit_pct,
+            shock_alert_pct=shock_alert_pct,
+        )
         if rec is not None:
             per_bet.append(rec)
-    valid = [r["clv_ev_pct"] for r in per_bet if not r["is_outlier"]]
+
+    valid = [r["clv_raw_pct"] for r in per_bet if not r["is_outlier"]]
+    all_raw = [r["clv_raw_pct"] for r in per_bet]
+    all_winsorized = [r["clv_winsorized_pct"] for r in per_bet]
+    shock_alerts = [
+        {
+            "bet_id": r["bet_id"],
+            "alert_code": r["alert_code"],
+            "shock_direction": r["shock_direction"],
+            "clv_raw_pct": r["clv_raw_pct"],
+            "clv_winsorized_pct": r["clv_winsorized_pct"],
+            "closing_provider": r["closing_provider"],
+            "line_delta_pts": r["line_delta_pts"],
+        }
+        for r in per_bet
+        if r["clv_shock_alert"]
+    ]
+
     return {
         "mean_clv_pct": round(float(np.mean(valid)), 4) if valid else None,
+        "mean_clv_raw_pct": round(float(np.mean(all_raw)), 4) if all_raw else None,
+        "mean_clv_winsorized_pct": round(float(np.mean(all_winsorized)), 4) if all_winsorized else None,
         "clv_beat_close_rate": round(float(np.mean([v > 0 for v in valid])), 4) if valid else None,
         "clv_sample_size": len(valid),
+        "clv_raw_sample_size": len(all_raw),
         "clv_outliers_excluded": sum(1 for r in per_bet if r["is_outlier"]),
+        "clv_shock_count": len(shock_alerts),
+        "clv_shock_alerts": shock_alerts,
         "clv_bets_without_close": len(settled_bets) - len(per_bet),
-        "clv_definition": "100*(bet_odds * p_close_fair - 1), p_close_fair = Shin de-vigged closing (Pinnacle preferred)",
+        "clv_definition": (
+            "100*(bet_odds * p_close_fair - 1), p_close_fair = Shin de-vigged closing (Pinnacle preferred); "
+            "clv_raw_pct always preserved, governor winsorized to +/-15%, CLV_SHOCK_ALERT on |clv_raw| > 10%"
+        ),
         "per_bet": per_bet,
     }
 
@@ -157,13 +225,19 @@ def get_recent_clv_governor_factor(
 ) -> tuple[float, float | None]:
     """
     Active Risk Governor based on Closing Line Value (CLV).
-    Returns `(scaling_factor, mean_clv_pct)`.
+
+    Every settled bet with an observed closing line enters the governor after symmetric
+    winsorization (`±winsor_limit_pct`, default `±15%`), so large adverse closing moves
+    never disappear from bankroll protection while single print spikes cannot distort the mean.
+    Returns `(scaling_factor, mean_winsorized_clv_pct)`.
     """
     gov_cfg = getattr(risk_config, "clv_governor", None) if risk_config is not None else None
     effective_lookback = lookback if lookback is not None else (gov_cfg.lookback_bets if gov_cfg else 25)
     min_sample = gov_cfg.min_sample_size if gov_cfg else 4
+    winsor_limit = float(getattr(gov_cfg, "winsor_limit_pct", CLV_GOVERNOR_WINSOR_PCT)) if gov_cfg else CLV_GOVERNOR_WINSOR_PCT
+    shock_thresh = float(getattr(gov_cfg, "shock_alert_threshold_pct", CLV_SHOCK_ALERT_PCT)) if gov_cfg else CLV_SHOCK_ALERT_PCT
 
-    # No SQL LIMIT: the lookback counts bets with a measurable CLV (an observed, non-outlier closing line),
+    # No SQL LIMIT: the lookback counts bets with a measurable CLV (an observed closing line),
     # so settled bets without a close never take the place of older bets that have one.
     bets = db.fetch_all(
         f"""
@@ -188,9 +262,24 @@ def get_recent_clv_governor_factor(
     closing_index = index_closing_rows(closing_rows)
     clvs: list[float] = []
     for b in bets:
-        rec = compute_bet_clv(b, closing_index, b.get("odds_provider"))
-        if rec is not None and not rec["is_outlier"]:
-            clvs.append(float(rec["clv_ev_pct"]))
+        rec = compute_bet_clv(
+            b,
+            closing_index,
+            b.get("odds_provider"),
+            winsor_limit_pct=winsor_limit,
+            shock_alert_pct=shock_thresh,
+        )
+        if rec is not None:
+            if rec["clv_shock_alert"]:
+                logger.warning(
+                    "CLV_SHOCK_ALERT bet_id=%s direction=%s clv_raw_pct=%.2f%% clv_winsorized_pct=%.2f%% provider=%s",
+                    rec["bet_id"],
+                    rec["shock_direction"],
+                    rec["clv_raw_pct"],
+                    rec["clv_winsorized_pct"],
+                    rec["closing_provider"],
+                )
+            clvs.append(float(rec["clv_winsorized_pct"]))
             if len(clvs) >= effective_lookback:
                 break
     if len(clvs) < min_sample:

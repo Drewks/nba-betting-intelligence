@@ -273,7 +273,7 @@ def export_bets_and_tracking_dashboard(
 
             clv_rec = compute_bet_clv(dict(r), closing_index, r.get("odds_provider"))
             indiv_clv: float | None = (
-                round(float(clv_rec["clv_ev_pct"]), 2) if clv_rec is not None and not clv_rec["is_outlier"] else None
+                round(float(clv_rec["clv_raw_pct"]), 2) if clv_rec is not None else None
             )
 
             item = {
