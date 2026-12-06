@@ -1,0 +1,61 @@
+{
+  "pixelrag_installed": true,
+  "external_mcp_server_installed": false,
+  "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 34 docs indexed)",
+  "playwright_engine_used": "BROWSERBASE_CLOUD_CDP",
+  "indexed_documents_count": 34,
+  "top_retrieved_context": [
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Luguentz Dort G Dec 8 Day-To-Day Dec 5: Dort (shoulder) won't return to Friday's game against the 76ers.",
+      "relevance_score": 0.3468,
+      "captured_at": "2026-12-06T16:00:49Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Jarrett Allen C Dec 6 Day-To-Day Dec 5: Allen (oblique) is listed as questionable for Sunday's game versus Orlando.",
+      "relevance_score": 0.3421,
+      "captured_at": "2026-12-06T16:00:49Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Nae'Qwan Tomlin F Dec 15 Out Nov 30: Tomlin was recently re-evaluated, with imaging revealing no significant improvement in the back injury.",
+      "relevance_score": 0.0676,
+      "captured_at": "2026-12-06T16:00:49Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Evan Mobley C Dec 10 Out Nov 30: Mobley (toe) has been cleared for full basketball activities and is expected to progress toward a return to play over the next 1-2 weeks.",
+      "relevance_score": 0.0538,
+      "captured_at": "2026-12-06T16:00:49Z"
+    },
+    {
+      "source": "espn_nba_news_feed",
+      "snippet": "Victor Wembanyama calls Spurs' starting five NBA's best after scoring 40 in win. Victor Wembanyama believes the Spurs have \"the best lineup in the NBA\" after he scored 40 points in Friday night's 129-122 win in the NBA C",
+      "relevance_score": 0.0451,
+      "captured_at": "2026-12-05T16:56:27Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Dereck Lively II C Dec 14 Out Nov 29: Lively (foot) has been ruled out for Monday's game against Boston.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-06T16:00:49Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Tarik Biberovic F Dec 19 Out Dec 1: Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-06T16:00:49Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Norchad Omier C Jan 13 Out Dec 1: Omier has agreed to a two-way contract with the Timberwolves, Michael Scotto of HoopsHype.com reports.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-06T16:00:49Z"
+    }
+  ],
+  "mode_used": "NATIVE_PLAYWRIGHT_TABULAR_RAG_AND_STRUCTURED_CROSSCHECK",
+  "direct_betting_probabilities_emitted": false,
+  "confidence_score": 0.95,
+  "limitations_documented": "No existe servidor MCP externo 'PixelRAG' en mcp_config.json; por ello opera el motor nativo Visual/Tabular RAG (Playwright Chromium DOM + TF-IDF Vector Index) contrastado contra ESPN API."
+}

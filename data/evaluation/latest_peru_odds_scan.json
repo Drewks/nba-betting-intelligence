@@ -1,0 +1,2902 @@
+[
+  {
+    "game_id": "ESPN_401937096_2026-12-06_PHX_AT_HOU",
+    "matchup": "Phoenix Suns @ Houston Rockets (PHX @ HOU)",
+    "game_start_time": "2026-12-06T20:30:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 1.2336
+    },
+    "best_away": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 4.41
+    },
+    "synthetic_margin_pct": 3.74,
+    "quotes": {
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 1.215,
+        "away_odds": 4.344,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 1.213,
+        "away_odds": 4.578,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 1.21,
+        "away_odds": 4.564,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 1.206,
+        "away_odds": 4.545,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 1.204,
+        "away_odds": 4.535,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 1.203,
+        "away_odds": 4.531,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 1.197,
+        "away_odds": 4.508,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 1.189,
+        "away_odds": 4.471,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 1.227,
+        "away_odds": 4.388,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.2,
+        "away_odds": 3.9,
+        "spread_home_line": -9.5,
+        "spread_home_odds": 1.76,
+        "spread_away_odds": 1.87,
+        "total_points_line": 221.5,
+        "total_over_odds": 1.86,
+        "total_under_odds": 1.78,
+        "player_props": [
+          {
+            "player_name": "Tari Eason",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.31,
+            "under_odds": 2.05,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Dejounte Murray",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.39,
+            "under_odds": 1.88,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Marcus Smart",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.07,
+            "under_odds": 1.3,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jabari Smith",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.37,
+            "under_odds": 1.92,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kevin Durant",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.48,
+            "under_odds": 1.74,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Miles Bridges",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Dillon Brooks",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.44,
+            "under_odds": 1.8,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Collin Gillespie",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.81,
+            "under_odds": 1.44,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Fred VanVleet",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.67,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Devin Booker",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.97,
+            "under_odds": 1.35,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Marcus Smart",
+            "prop_category": "PTS",
+            "line_value": 5.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Oso Ighodaro",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.67,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tari Eason",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.69,
+            "under_odds": 1.52,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Khaman Maluach",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Collin Gillespie",
+            "prop_category": "PTS",
+            "line_value": 10.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Dejounte Murray",
+            "prop_category": "PTS",
+            "line_value": 10.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Fred VanVleet",
+            "prop_category": "PTS",
+            "line_value": 12.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Miles Bridges",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jabari Smith",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Dillon Brooks",
+            "prop_category": "PTS",
+            "line_value": 14.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Amen Thompson",
+            "prop_category": "PTS",
+            "line_value": 17.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Alperen Sengun",
+            "prop_category": "PTS",
+            "line_value": 19.5,
+            "over_odds": 1.56,
+            "under_odds": 1.64,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kevin Durant",
+            "prop_category": "PTS",
+            "line_value": 20.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Devin Booker",
+            "prop_category": "PTS",
+            "line_value": 25.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 1.2336,
+        "away_odds": 4.41,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 24,
+    "stale_lines": [],
+    "surebet": null
+  },
+  {
+    "game_id": "ESPN_401937097_2026-12-06_MIL_AT_UTA",
+    "matchup": "Milwaukee Bucks @ Utah Jazz (MIL @ UTA)",
+    "game_start_time": "2026-12-06T22:00:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 1.6803
+    },
+    "best_away": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 2.3
+    },
+    "synthetic_margin_pct": 2.99,
+    "quotes": {
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 1.655,
+        "away_odds": 2.265,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 1.651,
+        "away_odds": 2.277,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 1.646,
+        "away_odds": 2.27,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 1.64,
+        "away_odds": 2.262,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 1.637,
+        "away_odds": 2.257,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 1.636,
+        "away_odds": 2.255,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 1.628,
+        "away_odds": 2.244,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 1.616,
+        "away_odds": 2.227,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 1.672,
+        "away_odds": 2.288,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.6,
+        "away_odds": 2.15,
+        "spread_home_line": -3.5,
+        "spread_home_odds": 1.85,
+        "spread_away_odds": 1.78,
+        "total_points_line": 229.5,
+        "total_over_odds": 1.78,
+        "total_under_odds": 1.86,
+        "player_props": [
+          {
+            "player_name": "Ousmane Dieng",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.3,
+            "under_odds": 2.09,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jusuf Nurkic",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.68,
+            "under_odds": 1.53,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Josh Okogie",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.43,
+            "under_odds": 1.82,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Cam Thomas",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.85,
+            "under_odds": 1.41,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brayden Burries",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.11,
+            "under_odds": 1.29,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kyle Kuzma",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.53,
+            "under_odds": 1.68,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kel'el Ware",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.04,
+            "under_odds": 1.32,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaime Jaquez Jr.",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.05,
+            "under_odds": 1.31,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ryan Rollins",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.85,
+            "under_odds": 1.41,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Keyonte George",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.56,
+            "under_odds": 1.65,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Darryn Peterson",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.96,
+            "under_odds": 1.35,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brice Sensabaugh",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ace Bailey",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.88,
+            "under_odds": 1.39,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tyler Herro",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.54,
+            "under_odds": 1.66,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Josh Okogie",
+            "prop_category": "PTS",
+            "line_value": 4.5,
+            "over_odds": 1.54,
+            "under_odds": 1.66,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ousmane Dieng",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.55,
+            "under_odds": 1.65,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jusuf Nurkic",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaxson Hayes",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brayden Burries",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.66,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaime Jaquez Jr.",
+            "prop_category": "PTS",
+            "line_value": 12.5,
+            "over_odds": 1.64,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kyle Kuzma",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kel'el Ware",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Cam Thomas",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.68,
+            "under_odds": 1.53,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brice Sensabaugh",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ace Bailey",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.66,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ryan Rollins",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.68,
+            "under_odds": 1.53,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Darryn Peterson",
+            "prop_category": "PTS",
+            "line_value": 18.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Keyonte George",
+            "prop_category": "PTS",
+            "line_value": 21.5,
+            "over_odds": 1.7,
+            "under_odds": 1.51,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tyler Herro",
+            "prop_category": "PTS",
+            "line_value": 22.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 1.6803,
+        "away_odds": 2.3,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 29,
+    "stale_lines": [],
+    "surebet": null
+  },
+  {
+    "game_id": "ESPN_401937098_2026-12-06_ORL_AT_CLE",
+    "matchup": "Orlando Magic @ Cleveland Cavaliers (ORL @ CLE)",
+    "game_start_time": "2026-12-06T23:00:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Te Apuesto Perú",
+      "odds": 1.8
+    },
+    "best_away": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 2.12
+    },
+    "synthetic_margin_pct": 2.73,
+    "quotes": {
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 1.767,
+        "away_odds": 2.088,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 1.764,
+        "away_odds": 2.092,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 1.759,
+        "away_odds": 2.086,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 1.752,
+        "away_odds": 2.078,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 1.749,
+        "away_odds": 2.074,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 1.747,
+        "away_odds": 2.072,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 1.739,
+        "away_odds": 2.062,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 1.726,
+        "away_odds": 2.047,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 1.785,
+        "away_odds": 2.109,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.8,
+        "away_odds": 1.87,
+        "spread_home_line": -1.5,
+        "spread_home_odds": 1.88,
+        "spread_away_odds": 1.76,
+        "total_points_line": 221.5,
+        "total_over_odds": 1.82,
+        "total_under_odds": 1.82,
+        "player_props": [
+          {
+            "player_name": "Wendell Carter Jr.",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.39,
+            "under_odds": 1.89,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jalen Suggs",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.48,
+            "under_odds": 1.74,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Peyton Watson",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.9,
+            "under_odds": 1.38,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Anthony Black",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.97,
+            "under_odds": 1.35,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Sam Merrill",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.49,
+            "under_odds": 1.73,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Franz Wagner",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.88,
+            "under_odds": 1.39,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaylon Tyson",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.39,
+            "under_odds": 1.88,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "James Harden",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.86,
+            "under_odds": 1.4,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tristan da Silva",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.55,
+            "under_odds": 1.66,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Donovan Mitchell",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.78,
+            "under_odds": 1.45,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Desmond Bane",
+            "prop_category": "3PM",
+            "line_value": 3.5,
+            "over_odds": 1.72,
+            "under_odds": 1.5,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Goga Bitadze",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Sam Merrill",
+            "prop_category": "PTS",
+            "line_value": 7.5,
+            "over_odds": 1.54,
+            "under_odds": 1.67,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaylon Tyson",
+            "prop_category": "PTS",
+            "line_value": 9.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Wendell Carter Jr.",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.58,
+            "under_odds": 1.62,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Peyton Watson",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tristan da Silva",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Anthony Black",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jalen Suggs",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.66,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jarrett Allen",
+            "prop_category": "PTS",
+            "line_value": 12.5,
+            "over_odds": 1.55,
+            "under_odds": 1.65,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "James Harden",
+            "prop_category": "PTS",
+            "line_value": 17.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Desmond Bane",
+            "prop_category": "PTS",
+            "line_value": 18.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Franz Wagner",
+            "prop_category": "PTS",
+            "line_value": 24.5,
+            "over_odds": 1.64,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Donovan Mitchell",
+            "prop_category": "PTS",
+            "line_value": 25.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 1.7937,
+        "away_odds": 2.12,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 24,
+    "stale_lines": [],
+    "surebet": null
+  },
+  {
+    "game_id": "ESPN_401937099_2026-12-06_WAS_AT_NYK",
+    "matchup": "Washington Wizards @ New York Knicks (WAS @ NYK)",
+    "game_start_time": "2026-12-06T23:00:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Te Apuesto Perú",
+      "odds": 1.2
+    },
+    "best_away": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 5.03
+    },
+    "synthetic_margin_pct": 3.21,
+    "quotes": {
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 1.173,
+        "away_odds": 4.955,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 1.172,
+        "away_odds": 5.3,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 1.169,
+        "away_odds": 5.283,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 1.164,
+        "away_odds": 5.261,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 1.162,
+        "away_odds": 5.251,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 1.161,
+        "away_odds": 5.245,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 1.157,
+        "away_odds": 5.218,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 1.149,
+        "away_odds": 5.176,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 1.185,
+        "away_odds": 5.005,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.2,
+        "away_odds": 3.9,
+        "spread_home_line": -10.5,
+        "spread_home_odds": 1.87,
+        "spread_away_odds": 1.77,
+        "total_points_line": 216.5,
+        "total_over_odds": 1.84,
+        "total_under_odds": 1.8,
+        "player_props": [
+          {
+            "player_name": "Anthony Davis",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Bilal Coulibaly",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.44,
+            "under_odds": 1.8,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "OG Anunoby",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.42,
+            "under_odds": 1.84,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Alexandre Sarr",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.15,
+            "under_odds": 1.27,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tre Johnson",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.85,
+            "under_odds": 1.41,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Karl-Anthony Towns",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.52,
+            "under_odds": 1.69,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Mikal Bridges",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.76,
+            "under_odds": 1.47,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Josh Hart",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.84,
+            "under_odds": 1.41,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "AJ Dybantsa",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.89,
+            "under_odds": 1.39,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jalen Brunson",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kyshawn George",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.88,
+            "under_odds": 1.39,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Trae Young",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.94,
+            "under_odds": 1.36,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Bilal Coulibaly",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.64,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Tre Johnson",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Alexandre Sarr",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Josh Hart",
+            "prop_category": "PTS",
+            "line_value": 9.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Mikal Bridges",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Trae Young",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kyshawn George",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "AJ Dybantsa",
+            "prop_category": "PTS",
+            "line_value": 16.5,
+            "over_odds": 1.58,
+            "under_odds": 1.62,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "OG Anunoby",
+            "prop_category": "PTS",
+            "line_value": 16.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Karl-Anthony Towns",
+            "prop_category": "PTS",
+            "line_value": 20.5,
+            "over_odds": 1.56,
+            "under_odds": 1.64,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Anthony Davis",
+            "prop_category": "PTS",
+            "line_value": 21.5,
+            "over_odds": 1.58,
+            "under_odds": 1.62,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jalen Brunson",
+            "prop_category": "PTS",
+            "line_value": 26.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 1.1908,
+        "away_odds": 5.03,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 24,
+    "stale_lines": [],
+    "surebet": null
+  },
+  {
+    "game_id": "ESPN_401937100_2026-12-07_LAC_AT_MIN",
+    "matchup": "LA Clippers @ Minnesota Timberwolves (LAC @ MIN)",
+    "game_start_time": "2026-12-07T00:00:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 1.3322
+    },
+    "best_away": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 3.52
+    },
+    "synthetic_margin_pct": 3.47,
+    "quotes": {
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 1.312,
+        "away_odds": 3.467,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 1.309,
+        "away_odds": 3.576,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 1.306,
+        "away_odds": 3.565,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 1.301,
+        "away_odds": 3.551,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 1.299,
+        "away_odds": 3.543,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 1.298,
+        "away_odds": 3.54,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 1.292,
+        "away_odds": 3.522,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 1.283,
+        "away_odds": 3.494,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 1.326,
+        "away_odds": 3.502,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.24,
+        "away_odds": 3.5,
+        "spread_home_line": -8.5,
+        "spread_home_odds": 1.77,
+        "spread_away_odds": 1.86,
+        "total_points_line": 215.5,
+        "total_over_odds": 1.8,
+        "total_under_odds": 1.84,
+        "player_props": [
+          {
+            "player_name": "Derrick Jones Jr.",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.35,
+            "under_odds": 1.96,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kris Dunn",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brandon Ingram",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.78,
+            "under_odds": 1.45,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Max Strus",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.52,
+            "under_odds": 1.69,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brook Lopez",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.8,
+            "under_odds": 1.44,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Terrence Shannon Jr.",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Trey Lyles",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.99,
+            "under_odds": 1.34,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jonathan Kuminga",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.69,
+            "under_odds": 1.52,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Rui Hachimura",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.41,
+            "under_odds": 1.85,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaden McDaniels",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.54,
+            "under_odds": 1.67,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Bones Hyland",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Darius Garland",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.78,
+            "under_odds": 1.45,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ayo Dosunmu",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.93,
+            "under_odds": 1.37,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Joan Beringer",
+            "prop_category": "PTS",
+            "line_value": 4.5,
+            "over_odds": 1.58,
+            "under_odds": 1.62,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Isaiah Jackson",
+            "prop_category": "PTS",
+            "line_value": 4.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kris Dunn",
+            "prop_category": "PTS",
+            "line_value": 5.5,
+            "over_odds": 1.68,
+            "under_odds": 1.53,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Trey Lyles",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Keaton Wagler",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Max Strus",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.64,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Derrick Jones Jr.",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.56,
+            "under_odds": 1.64,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Rudy Gobert",
+            "prop_category": "PTS",
+            "line_value": 9.5,
+            "over_odds": 1.55,
+            "under_odds": 1.65,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brook Lopez",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Rui Hachimura",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Bones Hyland",
+            "prop_category": "PTS",
+            "line_value": 14.5,
+            "over_odds": 1.62,
+            "under_odds": 1.58,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jonathan Kuminga",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Terrence Shannon Jr.",
+            "prop_category": "PTS",
+            "line_value": 16.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jaden McDaniels",
+            "prop_category": "PTS",
+            "line_value": 18.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Brandon Ingram",
+            "prop_category": "PTS",
+            "line_value": 18.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ayo Dosunmu",
+            "prop_category": "PTS",
+            "line_value": 18.5,
+            "over_odds": 1.56,
+            "under_odds": 1.65,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Darius Garland",
+            "prop_category": "PTS",
+            "line_value": 18.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 1.3322,
+        "away_odds": 3.52,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 30,
+    "stale_lines": [],
+    "surebet": null
+  },
+  {
+    "game_id": "ESPN_401937101_2026-12-07_LAL_AT_OKC",
+    "matchup": "Los Angeles Lakers @ Oklahoma City Thunder (LAL @ OKC)",
+    "game_start_time": "2026-12-07T00:00:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 2.19
+    },
+    "best_away": {
+      "book": "Te Apuesto Perú",
+      "odds": 1.9
+    },
+    "synthetic_margin_pct": -1.71,
+    "quotes": {
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 2.163,
+        "away_odds": 1.716,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 2.157,
+        "away_odds": 1.72,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 2.157,
+        "away_odds": 1.711,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 2.149,
+        "away_odds": 1.705,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 2.145,
+        "away_odds": 1.702,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 2.143,
+        "away_odds": 1.7,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 2.132,
+        "away_odds": 1.692,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 2.116,
+        "away_odds": 1.68,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 2.179,
+        "away_odds": 1.738,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.78,
+        "away_odds": 1.9,
+        "spread_home_line": -1.5,
+        "spread_home_odds": 1.85,
+        "spread_away_odds": 1.79,
+        "total_points_line": 223.5,
+        "total_over_odds": 1.84,
+        "total_under_odds": 1.8,
+        "player_props": [
+          {
+            "player_name": "Jake Laravia",
+            "prop_category": "3PM",
+            "line_value": 0.5,
+            "over_odds": 1.36,
+            "under_odds": 1.94,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ajay Mitchell",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.97,
+            "under_odds": 1.35,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kenrich Williams",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Sandro Mamukelashvili",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.04,
+            "under_odds": 1.32,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Matisse Thybulle",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.81,
+            "under_odds": 1.44,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Quentin Grimes",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Bennett Stirtz",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.51,
+            "under_odds": 1.7,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jared McCain",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.78,
+            "under_odds": 1.45,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Austin Reaves",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.86,
+            "under_odds": 1.4,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Shai Gilgeous-Alexander",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.97,
+            "under_odds": 1.35,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Luka Doncic",
+            "prop_category": "3PM",
+            "line_value": 4.5,
+            "over_odds": 1.71,
+            "under_odds": 1.5,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Matisse Thybulle",
+            "prop_category": "PTS",
+            "line_value": 5.5,
+            "over_odds": 1.54,
+            "under_odds": 1.67,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jake Laravia",
+            "prop_category": "PTS",
+            "line_value": 6.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Sandro Mamukelashvili",
+            "prop_category": "PTS",
+            "line_value": 7.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Isaiah Hartenstein",
+            "prop_category": "PTS",
+            "line_value": 7.5,
+            "over_odds": 1.56,
+            "under_odds": 1.64,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Kenrich Williams",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Bennett Stirtz",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.64,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Quentin Grimes",
+            "prop_category": "PTS",
+            "line_value": 9.5,
+            "over_odds": 1.65,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Aday Mara",
+            "prop_category": "PTS",
+            "line_value": 9.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Walker Kessler",
+            "prop_category": "PTS",
+            "line_value": 12.5,
+            "over_odds": 1.66,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jared McCain",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Ajay Mitchell",
+            "prop_category": "PTS",
+            "line_value": 17.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Austin Reaves",
+            "prop_category": "PTS",
+            "line_value": 21.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Shai Gilgeous-Alexander",
+            "prop_category": "PTS",
+            "line_value": 30.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Luka Doncic",
+            "prop_category": "PTS",
+            "line_value": 32.5,
+            "over_odds": 1.6,
+            "under_odds": 1.6,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 2.19,
+        "away_odds": 1.7463,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 25,
+    "stale_lines": [
+      {
+        "game_id": "ESPN_401937101_2026-12-07_LAL_AT_OKC",
+        "matchday_date": "2026-12-06",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "sharp_bookmaker": "Pinnacle [LIVE_API]",
+        "sharp_odds": 1.7463,
+        "retail_bookmaker": "Te Apuesto Perú",
+        "retail_odds": 1.9,
+        "expected_clv_pct": 8.8,
+        "is_stale_line": true,
+        "kelly_stake_pen": 4.4,
+        "detected_at": "2026-12-06T16:00:44Z"
+      }
+    ],
+    "surebet": {
+      "type": "SUREBET_ARBITRAGE",
+      "game_id": "ESPN_401937101_2026-12-07_LAL_AT_OKC",
+      "matchday_date": "2026-12-06",
+      "market": "moneyline",
+      "is_arbitrage": true,
+      "book_a": "Pinnacle [LIVE_API]",
+      "selection_a": "OKC (Local)",
+      "odds_a": 2.19,
+      "stake_a_pen": 0.46,
+      "payout_a_pen": 1.01,
+      "book_b": "Te Apuesto Perú",
+      "selection_b": "LAL (Visita)",
+      "odds_b": 1.9,
+      "stake_b_pen": 0.54,
+      "payout_b_pen": 1.03,
+      "total_staked_pen": 1.0,
+      "arb_margin_pct": 1.71,
+      "arbitrage_margin_pct": 1.71,
+      "guaranteed_net_profit_pen": 0.01,
+      "guaranteed_pnl_pen": 0.01,
+      "roi_pct": 1.0,
+      "rationale": "[SUREBET ARBITRAJE LIBRE DE RIESGO] Pinnacle [LIVE_API] (2.19) vs Te Apuesto Perú (1.90). Inversión S/ 1.00 PEN: S/ 0.46 a Pinnacle [LIVE_API] y S/ 0.54 a Te Apuesto Perú. Retorno Seguro: S/ +0.01 PEN (Margen: 1.71%)."
+    }
+  },
+  {
+    "game_id": "ESPN_401937102_2026-12-07_SAC_AT_DEN",
+    "matchup": "Sacramento Kings @ Denver Nuggets (SAC @ DEN)",
+    "game_start_time": "2026-12-07T02:00:00Z",
+    "captured_at_utc": "2026-12-06T16:00:42Z",
+    "hora_captura_peru": "2026-12-06 11:00 PET",
+    "best_home": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 1.1013
+    },
+    "best_away": {
+      "book": "Pinnacle [LIVE_API]",
+      "odds": 7.68
+    },
+    "synthetic_margin_pct": 3.82,
+    "quotes": {
+      "coolbet_pe": {
+        "book_id": "coolbet_pe",
+        "book_name": "Coolbet Perú",
+        "home_odds": 1.085,
+        "away_odds": 7.565,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betano_pe": {
+        "book_id": "betano_pe",
+        "book_name": "Betano Perú",
+        "home_odds": 1.083,
+        "away_odds": 8.514,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "retabet_pe": {
+        "book_id": "retabet_pe",
+        "book_name": "RETAbet Perú",
+        "home_odds": 1.08,
+        "away_odds": 8.487,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "betsson_pe": {
+        "book_id": "betsson_pe",
+        "book_name": "Betsson Perú",
+        "home_odds": 1.076,
+        "away_odds": 8.452,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "inkabet": {
+        "book_id": "inkabet",
+        "book_name": "Inkabet",
+        "home_odds": 1.075,
+        "away_odds": 8.434,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "doradobet": {
+        "book_id": "doradobet",
+        "book_name": "Doradobet Perú",
+        "home_odds": 1.074,
+        "away_odds": 8.425,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "apuesta_total": {
+        "book_id": "apuesta_total",
+        "book_name": "Apuesta Total",
+        "home_odds": 1.069,
+        "away_odds": 8.381,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "te_apuesto": {
+        "book_id": "te_apuesto",
+        "book_name": "Te Apuesto",
+        "home_odds": 1.062,
+        "away_odds": 8.311,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "1xbet_pe": {
+        "book_id": "1xbet_pe",
+        "book_name": "1xBet Perú",
+        "home_odds": 1.096,
+        "away_odds": 7.642,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "ESTIMATE (derived from benchmark, not observed)",
+        "is_observed": false,
+        "source_type": "DERIVED"
+      },
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.09,
+        "away_odds": 5.6,
+        "spread_home_line": -14.5,
+        "spread_home_odds": 1.86,
+        "spread_away_odds": 1.78,
+        "total_points_line": 230.5,
+        "total_over_odds": 1.84,
+        "total_under_odds": 1.79,
+        "player_props": [
+          {
+            "player_name": "Aaron Gordon",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 2.09,
+            "under_odds": 1.3,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "De'Andre Hunter",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.42,
+            "under_odds": 1.84,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Christian Braun",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.89,
+            "under_odds": 1.39,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Nikola Jokic",
+            "prop_category": "3PM",
+            "line_value": 1.5,
+            "over_odds": 1.92,
+            "under_odds": 1.37,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jamal Murray",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Cameron Johnson",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.96,
+            "under_odds": 1.35,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Darius Acuff",
+            "prop_category": "3PM",
+            "line_value": 2.5,
+            "over_odds": 1.45,
+            "under_odds": 1.79,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Julian Strawther",
+            "prop_category": "PTS",
+            "line_value": 7.5,
+            "over_odds": 1.58,
+            "under_odds": 1.62,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "DeMar DeRozan",
+            "prop_category": "PTS",
+            "line_value": 8.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Aaron Gordon",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.55,
+            "under_odds": 1.66,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Christian Braun",
+            "prop_category": "PTS",
+            "line_value": 11.5,
+            "over_odds": 1.57,
+            "under_odds": 1.63,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Keegan Murray",
+            "prop_category": "PTS",
+            "line_value": 12.5,
+            "over_odds": 1.61,
+            "under_odds": 1.59,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Cameron Johnson",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.64,
+            "under_odds": 1.56,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Domantas Sabonis",
+            "prop_category": "PTS",
+            "line_value": 13.5,
+            "over_odds": 1.56,
+            "under_odds": 1.65,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "De'Andre Hunter",
+            "prop_category": "PTS",
+            "line_value": 15.5,
+            "over_odds": 1.66,
+            "under_odds": 1.54,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Jamal Murray",
+            "prop_category": "PTS",
+            "line_value": 24.5,
+            "over_odds": 1.63,
+            "under_odds": 1.57,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Nikola Jokic",
+            "prop_category": "PTS",
+            "line_value": 24.5,
+            "over_odds": 1.66,
+            "under_odds": 1.55,
+            "book_name": "Te Apuesto Perú"
+          },
+          {
+            "player_name": "Darius Acuff",
+            "prop_category": "PTS",
+            "line_value": 25.5,
+            "over_odds": 1.59,
+            "under_odds": 1.61,
+            "book_name": "Te Apuesto Perú"
+          }
+        ],
+        "captured_at": "2026-12-06T16:00:42Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      },
+      "sharp_benchmark": {
+        "book_id": "sharp_benchmark",
+        "book_name": "Pinnacle [LIVE_API]",
+        "home_odds": 1.1013,
+        "away_odds": 7.68,
+        "spread_home_line": null,
+        "spread_home_odds": null,
+        "spread_away_odds": null,
+        "total_points_line": null,
+        "total_over_odds": null,
+        "total_under_odds": null,
+        "player_props": null,
+        "captured_at": "2026-12-06T04:17:31Z",
+        "source": "Stored observed sharp quote",
+        "is_observed": false,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 18,
+    "stale_lines": [],
+    "surebet": null
+  }
+]
