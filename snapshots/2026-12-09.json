@@ -1,0 +1,150 @@
+{
+  "archived_at": "2026-12-09T01:20:20Z",
+  "asset_name": "nba_intelligence-2026-12-09.sqlite3.gz",
+  "continuity": {
+    "ok": true,
+    "previous_snapshot": "2026-12-08",
+    "violations": []
+  },
+  "gz_sha256": "0b51d18f22e6f18257606d2585b90b923b731441fa323c6fd5ddb8944ba359b5",
+  "gz_size_bytes": 9710835,
+  "release_tag": "db-archive",
+  "schema": 1,
+  "snapshot_date": "2026-12-09",
+  "source_commit": "50558279a87dbc598048c63da52d0c6dcdf7962a",
+  "source_committed_at": "2026-12-09T01:20:10Z",
+  "sqlite_sha256": "b71940a85d3a9e85a9319e16f744c2eaee74adf605adaf02be618d6233264768",
+  "sqlite_size_bytes": 81182720,
+  "tables": {
+    "agent_execution_log": {
+      "content_sha256": "b90d8b559c990cb9d831080f326bd62a75454e25d877f2e57fe76bd6ee00f1a4",
+      "immutable": false,
+      "row_count": 7
+    },
+    "audit_repairs": {
+      "content_sha256": "19b281aed92a0dde5d42065764850aaed415b9eac0c6f95c00bfe46a419f27d2",
+      "immutable": true,
+      "row_count": 940
+    },
+    "audit_row_registry": {
+      "content_sha256": "8224b95128ec7478ea7997b5f05ebb286be1363f3eb920e8d88ae306f29a6ae7",
+      "immutable": true,
+      "row_count": 48052
+    },
+    "bankroll_ledger": {
+      "content_sha256": "460f6c140d84b3287d27683026b71499653240af60c95639a7dbaae4a071f4fc",
+      "immutable": true,
+      "row_count": 287
+    },
+    "boxscore_fetch_failures": {
+      "content_sha256": "7c6a8edef81b0f72b31262bc15f0855b2d33c5eb630a9fc99ae51b8521517fe7",
+      "immutable": false,
+      "row_count": 4
+    },
+    "calibration_logs": {
+      "content_sha256": "d9ddd69c617e6a6d62007782516f06ed8979de47a228085f53d32a212e01c9f7",
+      "immutable": true,
+      "row_count": 514
+    },
+    "decision_log": {
+      "content_sha256": "aee74c1ee7b2262b44c99cac581ac498d8af40ae617522962016b31ce2f4de2c",
+      "immutable": true,
+      "row_count": 5156
+    },
+    "game_boxscores": {
+      "content_sha256": "8b63e892141bf6149f3d0fa59bfe5d9e86207fead7952957dda6ddd0821cec76",
+      "immutable": true,
+      "row_count": 2979
+    },
+    "games": {
+      "content_sha256": "26043a42f945f8641d172f0f9a220e60f0ce328dca055f99b7ec84f72caccbb1",
+      "immutable": false,
+      "row_count": 3223
+    },
+    "injury_status_snapshots": {
+      "content_sha256": "3c76aff97350b30d4a867227e88e5fe088d05297d85ff97c18bb6ada41756bb7",
+      "immutable": true,
+      "row_count": 5805
+    },
+    "model_versions": {
+      "content_sha256": "aa1269609dc0a010dc3751243c9f9c507b72884cf71e7fd0dae3f8446a788be3",
+      "immutable": false,
+      "row_count": 24
+    },
+    "odds_snapshots": {
+      "content_sha256": "3bd6bbbe78e3a62f2421f53a6acdf5a887dab843cfd9dd012ea1b0ad8bee14e5",
+      "immutable": true,
+      "row_count": 37310
+    },
+    "parlay_bankroll_ledger": {
+      "content_sha256": "ffedf41780afaa4b4b401f52c717ad62d7fb3dba60c660abd95e3c835a1f4af4",
+      "immutable": true,
+      "row_count": 5
+    },
+    "parlay_bets": {
+      "content_sha256": "b331ed8b398825d1baba07754bb94fe21ebc2cbf296d4f027af009f9f6601271",
+      "immutable": true,
+      "row_count": 2
+    },
+    "player_boxscores": {
+      "content_sha256": "e87ce6eddd5e2ada27e46ef766694bd9aa0a4f160afa44e0bcec885df0b7cafc",
+      "immutable": false,
+      "row_count": 78805
+    },
+    "player_prop_picks": {
+      "content_sha256": "4c0140a986f9720ccfb523354f17ec81367418aa6b778c385af5c154a4b385d0",
+      "immutable": true,
+      "row_count": 345
+    },
+    "predictions": {
+      "content_sha256": "634cc2a46111232b087ab42e18c951d99e8dc6067ae334cb0c9b073a9a9363b5",
+      "immutable": true,
+      "row_count": 4665
+    },
+    "quarantined_odds": {
+      "content_sha256": "87feb947ff88cdaafdf5aae046108f3c36b380426b7176bb8794a2019ed62515",
+      "immutable": true,
+      "row_count": 3366
+    },
+    "run_manifests": {
+      "content_sha256": "f55a39cadb535092bcade9f9b6dccddec7737819aa2287669f51c15c84e26ff5",
+      "immutable": true,
+      "row_count": 130
+    },
+    "schema_migrations": {
+      "content_sha256": "ed31b9f8b833f94bceb99e9ffad8cfa4aa5b06a1983286079d431cef5a04613b",
+      "immutable": true,
+      "row_count": 16
+    },
+    "shadow_candidates": {
+      "content_sha256": "72973623144de1a42790cfdd774db95eff33c251d08a3c2c83b91b5b92b885fb",
+      "immutable": true,
+      "row_count": 474
+    },
+    "simulated_bets": {
+      "content_sha256": "dcea210fa4106999b7905eb84be5f05135058794b8d11dd4b2ae7edde06b89a6",
+      "immutable": true,
+      "row_count": 143
+    },
+    "sniper_alerts": {
+      "content_sha256": "43bdbd7ff97577ee1e0d60c7f082dc0d626884280c3ed17905ebc0b7a6390316",
+      "immutable": false,
+      "row_count": 158
+    },
+    "sqlite_sequence": {
+      "content_sha256": "f43a24df6bcda40256f3bd3413ddafc078b0294e29b73a4a73b77e06ee4aaeea",
+      "immutable": false,
+      "row_count": 3
+    },
+    "team_rosters": {
+      "content_sha256": "0c566388bc36675d42100e57bf74178ba529b43b0e3aaa42950becdf81b6b241",
+      "immutable": false,
+      "row_count": 530
+    },
+    "teams": {
+      "content_sha256": "485f160864937ca8a1afc88b537810cd2b66f5b9c9c5879038eabaabfe8ec3b8",
+      "immutable": false,
+      "row_count": 30
+    }
+  }
+}
