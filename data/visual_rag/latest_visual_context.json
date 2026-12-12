@@ -1,0 +1,61 @@
+{
+  "pixelrag_installed": true,
+  "external_mcp_server_installed": false,
+  "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 33 docs indexed)",
+  "playwright_engine_used": "BROWSERBASE_CLOUD_CDP",
+  "indexed_documents_count": 33,
+  "top_retrieved_context": [
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Meleek Thomas G Dec 12 Day-To-Day Dec 11: Thomas (illness) is questionable for Saturday's game against the Warriors.",
+      "relevance_score": 0.3524,
+      "captured_at": "2026-12-12T12:29:32Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Craig Porter Jr. G Dec 12 Day-To-Day Dec 11: Porter (illness) is questionable for Saturday's game against the Warriors.",
+      "relevance_score": 0.3387,
+      "captured_at": "2026-12-12T12:29:32Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Grant Nelson F Dec 13 Day-To-Day Dec 10: Nelson won't return to Thursday's game against New Orleans due to a right ankle sprain. He'll finish with two points (1-2 FG, three rebounds, five assists and one block in 16 minu",
+      "relevance_score": 0.2458,
+      "captured_at": "2026-12-12T12:29:32Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Kon Knueppel G Dec 18 Out Dec 10: Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports.",
+      "relevance_score": 0.0625,
+      "captured_at": "2026-12-12T12:29:32Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Nae'Qwan Tomlin F Dec 15 Out Nov 30: Tomlin was recently re-evaluated, with imaging revealing no significant improvement in the back injury.",
+      "relevance_score": 0.0621,
+      "captured_at": "2026-12-12T12:29:32Z"
+    },
+    {
+      "source": "espn_nba_news_feed",
+      "snippet": "De'Aaron Fox exits Spurs' NBA Cup loss to Celtics with hamstring injury. Spurs guard De'Aaron Fox was ruled out of the NBA Cup championship game after injuring his right hamstring in the third quarter Friday night.",
+      "relevance_score": 0.0464,
+      "captured_at": "2026-12-12T06:24:54Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Spencer Jones F Dec 17 Out Dec 2: Jones (thumb) is scheduled to visit a specialist next week, per Vic Lombardi of Altitude Sports.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-12T12:29:32Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Dereck Lively II C Dec 22 Out Dec 7: Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-12T12:29:32Z"
+    }
+  ],
+  "mode_used": "NATIVE_PLAYWRIGHT_TABULAR_RAG_AND_STRUCTURED_CROSSCHECK",
+  "direct_betting_probabilities_emitted": false,
+  "confidence_score": 0.95,
+  "limitations_documented": "No existe servidor MCP externo 'PixelRAG' en mcp_config.json; por ello opera el motor nativo Visual/Tabular RAG (Playwright Chromium DOM + TF-IDF Vector Index) contrastado contra ESPN API."
+}
