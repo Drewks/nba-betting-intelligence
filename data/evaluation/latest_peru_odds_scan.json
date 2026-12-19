@@ -1,0 +1,68 @@
+[
+  {
+    "game_id": "ESPN_401910146_2026-12-20_ORL_AT_ATL",
+    "matchup": "Orlando Magic @ Atlanta Hawks (ORL @ ATL)",
+    "game_start_time": "2026-12-20T00:00:00Z",
+    "captured_at_utc": "2026-12-19T02:36:16Z",
+    "hora_captura_peru": "2026-12-18 21:36 PET",
+    "best_home": null,
+    "best_away": null,
+    "synthetic_margin_pct": 0.0,
+    "quotes": {
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.52,
+        "away_odds": 2.31,
+        "spread_home_line": -4.5,
+        "spread_home_odds": 1.82,
+        "spread_away_odds": 1.82,
+        "total_points_line": 218.5,
+        "total_over_odds": 1.82,
+        "total_under_odds": 1.82,
+        "player_props": [],
+        "captured_at": "2026-12-19T02:36:16Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 0,
+    "stale_lines": [],
+    "surebet": null
+  },
+  {
+    "game_id": "ESPN_401910147_2026-12-20_CHI_AT_DAL",
+    "matchup": "Chicago Bulls @ Dallas Mavericks (CHI @ DAL)",
+    "game_start_time": "2026-12-20T01:00:00Z",
+    "captured_at_utc": "2026-12-19T02:36:16Z",
+    "hora_captura_peru": "2026-12-18 21:36 PET",
+    "best_home": null,
+    "best_away": null,
+    "synthetic_margin_pct": 0.0,
+    "quotes": {
+      "teapuesto_pe": {
+        "book_id": "teapuesto_pe",
+        "book_name": "Te Apuesto Perú",
+        "home_odds": 1.35,
+        "away_odds": 2.9,
+        "spread_home_line": -6.5,
+        "spread_home_odds": 1.78,
+        "spread_away_odds": 1.86,
+        "total_points_line": 228.5,
+        "total_over_odds": 1.85,
+        "total_under_odds": 1.79,
+        "player_props": [],
+        "captured_at": "2026-12-19T02:36:16Z",
+        "source": "Te Apuesto API Direct",
+        "is_observed": true,
+        "source_type": "OBSERVED"
+      }
+    },
+    "observed_quotes_count": 1,
+    "player_props_count": 0,
+    "stale_lines": [],
+    "surebet": null
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "pixelrag_installed": true,
+  "external_mcp_server_installed": false,
+  "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 33 docs indexed)",
+  "playwright_engine_used": "BROWSERBASE_CLOUD_CDP",
+  "indexed_documents_count": 33,
+  "top_retrieved_context": [
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Brandon Miller F Dec 18 Day-To-Day Dec 18: Miller is questionable to return to Friday's game against the Thunder due to concussion-like symptoms.",
+      "relevance_score": 0.4073,
+      "captured_at": "2026-12-19T02:36:06Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Neemias Queta C Dec 18 Day-To-Day Dec 18: Queta entered the locker room during Friday's game against the Jazz due to an apparent foot injury, Sean Grande of NBC Sports Boston reports.",
+      "relevance_score": 0.2847,
+      "captured_at": "2026-12-19T02:36:06Z"
+    },
+    {
+      "source": "espn_nba_news_feed",
+      "snippet": "Injury-ravaged Thunder's Ajay Mitchell carried off with apparent leg injury. Already thin entering Friday's game against Charlotte, the Thunder lost guard Ajay Mitchell to an apparent left leg injury late in the second q",
+      "relevance_score": 0.1037,
+      "captured_at": "2026-12-19T02:34:46Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Sergio de Larrea F Dec 19 Out Dec 18: De Larrea (knee) is listed as questionable for Saturday's game against the Bulls.",
+      "relevance_score": 0.0694,
+      "captured_at": "2026-12-19T02:36:06Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Kon Knueppel G Dec 21 Out Dec 10: Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports.",
+      "relevance_score": 0.0592,
+      "captured_at": "2026-12-19T02:36:06Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Coby White G Dec 19 Out Dec 18: Head coach Charles Lee said that White (calf injury management), who has been ruled out for Friday's game against the Thunder, will play Saturday against Portland, Will Palaszczuk of Sport",
+      "relevance_score": 0.0395,
+      "captured_at": "2026-12-19T02:36:06Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Noa Essengue F Dec 19 Out Dec 18: Essengue (neck) is out for Friday's game against the Spurs.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-19T02:36:06Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Nae'Qwan Tomlin F Jan 6 Out Dec 14: Tomlin (back) has been ruled out for Tuesday's game against the Spurs.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-19T02:36:06Z"
+    }
+  ],
+  "mode_used": "NATIVE_PLAYWRIGHT_TABULAR_RAG_AND_STRUCTURED_CROSSCHECK",
+  "direct_betting_probabilities_emitted": false,
+  "confidence_score": 0.95,
+  "limitations_documented": "No existe servidor MCP externo 'PixelRAG' en mcp_config.json; por ello opera el motor nativo Visual/Tabular RAG (Playwright Chromium DOM + TF-IDF Vector Index) contrastado contra ESPN API."
+}
