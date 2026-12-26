@@ -1,0 +1,61 @@
+{
+  "pixelrag_installed": true,
+  "external_mcp_server_installed": false,
+  "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 33 docs indexed)",
+  "playwright_engine_used": "BROWSERBASE_CLOUD_CDP",
+  "indexed_documents_count": 33,
+  "top_retrieved_context": [
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Noa Essengue F Dec 26 Day-To-Day Dec 26: Essengue (hip) has been upgraded to probable for Saturday's game against Detroit.",
+      "relevance_score": 0.2978,
+      "captured_at": "2026-12-26T19:26:44Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Amari Williams F Dec 28 Day-To-Day Dec 26: Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports.",
+      "relevance_score": 0.2735,
+      "captured_at": "2026-12-26T19:26:44Z"
+    },
+    {
+      "source": "espn_nba_news_feed",
+      "snippet": "NBA Christmas Day: LeBron James, Victor Wembanyama headline top arrivals. The top fits and looks on the holiday as the NBA plays a loaded five-game slate from day to night.",
+      "relevance_score": 0.1958,
+      "captured_at": "2026-12-26T03:35:53Z"
+    },
+    {
+      "source": "espn_nba_news_feed",
+      "snippet": "LeBron James leads 76ers past Lakers 126-104 and even guards Bronny in his LA return. — LeBron James had 24 points and 12 rebounds in his return to Los Angeles and his record 21st Christmas game while leading the Philade",
+      "relevance_score": 0.1168,
+      "captured_at": "2026-12-26T00:52:32Z"
+    },
+    {
+      "source": "espn_nba_news_feed",
+      "snippet": "Jokic has triple-double, leads Nuggets past Curry, Warriors 116-108 in Christmas finale. — Nikola Jokic notched his 205th career regular-season triple-double with 22 points, 14 rebounds and 14 assists, Jamal Murray added",
+      "relevance_score": 0.0566,
+      "captured_at": "2026-12-26T06:15:33Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Nae'Qwan Tomlin F Jan 6 Out Dec 14: Tomlin (back) has been ruled out for Tuesday's game against the Spurs.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-26T19:26:44Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Patrick Williams F Dec 29 Out Dec 26: Williams (hamstring) has been ruled out for Saturday's game against Detroit.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-26T19:26:44Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Caleb Wilson F Dec 26 Out Dec 26: Wilson (hand) has been upgraded to probable for Saturday's game against the Pistons.",
+      "relevance_score": 0.0,
+      "captured_at": "2026-12-26T19:26:44Z"
+    }
+  ],
+  "mode_used": "NATIVE_PLAYWRIGHT_TABULAR_RAG_AND_STRUCTURED_CROSSCHECK",
+  "direct_betting_probabilities_emitted": false,
+  "confidence_score": 0.95,
+  "limitations_documented": "No existe servidor MCP externo 'PixelRAG' en mcp_config.json; por ello opera el motor nativo Visual/Tabular RAG (Playwright Chromium DOM + TF-IDF Vector Index) contrastado contra ESPN API."
+}

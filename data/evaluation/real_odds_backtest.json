@@ -1,0 +1,1617 @@
+{
+  "generated_at": "2026-12-21T21:03:14Z",
+  "main": {
+    "config": {
+      "start_date": "2025-01-01",
+      "end_date": null,
+      "retrain_every_days": 7,
+      "vig_assumption": 0.045,
+      "market_anchor": {
+        "decision_function": "src.prediction.ev_calculator.evaluate_scheduled_market_opportunity",
+        "schedule": {
+          "enabled": true,
+          "horizon_hours": 12.0,
+          "decay_power": 1.0,
+          "moneyline": {
+            "open_weight": 0.28,
+            "close_weight": 0.11
+          },
+          "total_points": {
+            "open_weight": 0.3,
+            "close_weight": 0.0
+          },
+          "spread": {
+            "open_weight": 0.24,
+            "close_weight": 0.02
+          }
+        },
+        "fallback_model_weight": 0.3,
+        "moneyline_fallback_model_weight": 0.3,
+        "decision_hours_to_tipoff": 12.0,
+        "hours_to_tipoff_basis": "opening_line_quoted_at_least_horizon_hours_before_tipoff",
+        "steam_basis": "quotes_known_at_decision_opening_line_only",
+        "effective_model_weights": {
+          "moneyline": [
+            0.28
+          ],
+          "total_points": [
+            0.3
+          ]
+        }
+      },
+      "min_ev": 0.02,
+      "history_lag_days": 0,
+      "max_disagreement": 0.15,
+      "max_bets_per_day": 3,
+      "moneyline_max_disagreement": 0.15,
+      "moneyline_max_odds": 2.8,
+      "kelly": {
+        "fraction": 0.25,
+        "min_stake": 1.0,
+        "max_stake": 10.0,
+        "max_bankroll_fraction": 0.1
+      },
+      "market_rows": 3053,
+      "matched_games": 3053,
+      "test_games": 2579,
+      "unpriceable_sides_skipped": 0,
+      "boxscore_features": true,
+      "evaluation": {
+        "development_seasons": [
+          "2024-25",
+          "2025-26"
+        ],
+        "holdout_season": "2026-27",
+        "trials_evaluated_count": 20,
+        "frozen_protocol_id": "V9_FROZEN_2026_11_27",
+        "season_holdout_contaminated": true,
+        "forward_holdout_start_utc": "2026-11-27T00:00:00Z"
+      },
+      "boxscores_games_loaded": 3064,
+      "zero_lookahead_verified": true
+    },
+    "data_attribution": "Market data: minmaxxxer, 'NBA closing lines and ATS results' (HuggingFace), CC BY 4.0 — consensus no-vig opening/closing lines (median across bookmakers).",
+    "generated_at_utc": "2026-12-21T20:59:58Z",
+    "moneyline_quality": {
+      "model_raw": {
+        "n": 2579,
+        "brier": 0.207072,
+        "log_loss": 0.600459
+      },
+      "model_calibrated": {
+        "n": 2579,
+        "brier": 0.20738,
+        "log_loss": 0.601213
+      },
+      "model_anchored_production": {
+        "n": 2579,
+        "brier": 0.203034,
+        "log_loss": 0.590766
+      },
+      "market_open": {
+        "n": 2579,
+        "brier": 0.203353,
+        "log_loss": 0.591275
+      },
+      "market_close": {
+        "n": 2579,
+        "brier": 0.199572,
+        "log_loss": 0.582006
+      }
+    },
+    "totals_quality_at_open_line": {
+      "model_raw": {
+        "n": 2579,
+        "brier": 0.252582,
+        "log_loss": 0.699121
+      },
+      "model_calibrated": {
+        "n": 2579,
+        "brier": 0.24989,
+        "log_loss": 0.693065
+      },
+      "model_anchored_production": {
+        "n": 2579,
+        "brier": 0.249534,
+        "log_loss": 0.692215
+      },
+      "market_open_assumed_0.5": {
+        "n": 2579,
+        "brier": 0.25,
+        "log_loss": 0.693147
+      },
+      "market_close_normal_approx": {
+        "n": 2579,
+        "brier": 0.243322,
+        "log_loss": 0.679621
+      }
+    },
+    "line_movement_signal": {
+      "2024-25": {
+        "moneyline": {
+          "n": 830,
+          "correlation": 0.0785,
+          "correlation_ci95": [
+            -0.0162,
+            0.1674
+          ],
+          "directional_hit_rate": 0.5277
+        },
+        "totals": {
+          "n": 758,
+          "correlation": 0.2858,
+          "correlation_ci95": [
+            0.2142,
+            0.3522
+          ],
+          "directional_hit_rate": 0.624
+        }
+      },
+      "2025-26": {
+        "moneyline": {
+          "n": 1301,
+          "correlation": 0.1814,
+          "correlation_ci95": [
+            0.0945,
+            0.2729
+          ],
+          "directional_hit_rate": 0.5742
+        },
+        "totals": {
+          "n": 1165,
+          "correlation": 0.247,
+          "correlation_ci95": [
+            0.188,
+            0.2985
+          ],
+          "directional_hit_rate": 0.5923
+        }
+      },
+      "2026-27": {
+        "moneyline": {
+          "n": 421,
+          "correlation": 0.187,
+          "correlation_ci95": [
+            0.0926,
+            0.2741
+          ],
+          "directional_hit_rate": 0.5392
+        },
+        "totals": {
+          "n": 376,
+          "correlation": 0.2374,
+          "correlation_ci95": [
+            0.1336,
+            0.3423
+          ],
+          "directional_hit_rate": 0.5399
+        }
+      },
+      "ALL": {
+        "moneyline": {
+          "n": 2552,
+          "correlation": 0.1421,
+          "correlation_ci95": [
+            0.0832,
+            0.2009
+          ],
+          "directional_hit_rate": 0.5533
+        },
+        "totals": {
+          "n": 2299,
+          "correlation": 0.2605,
+          "correlation_ci95": [
+            0.2176,
+            0.3039
+          ],
+          "directional_hit_rate": 0.5942
+        }
+      }
+    },
+    "full_slate_evaluation": {
+      "games_count": 2579,
+      "moneyline_quality": {
+        "model_raw": {
+          "n": 2579,
+          "brier": 0.207072,
+          "log_loss": 0.600459
+        },
+        "model_calibrated": {
+          "n": 2579,
+          "brier": 0.20738,
+          "log_loss": 0.601213
+        },
+        "model_anchored_production": {
+          "n": 2579,
+          "brier": 0.203034,
+          "log_loss": 0.590766
+        },
+        "market_open": {
+          "n": 2579,
+          "brier": 0.203353,
+          "log_loss": 0.591275
+        },
+        "market_close": {
+          "n": 2579,
+          "brier": 0.199572,
+          "log_loss": 0.582006
+        }
+      },
+      "totals_quality_at_open_line": {
+        "model_raw": {
+          "n": 2579,
+          "brier": 0.252582,
+          "log_loss": 0.699121
+        },
+        "model_calibrated": {
+          "n": 2579,
+          "brier": 0.24989,
+          "log_loss": 0.693065
+        },
+        "model_anchored_production": {
+          "n": 2579,
+          "brier": 0.249534,
+          "log_loss": 0.692215
+        },
+        "market_open_assumed_0.5": {
+          "n": 2579,
+          "brier": 0.25,
+          "log_loss": 0.693147
+        },
+        "market_close_normal_approx": {
+          "n": 2579,
+          "brier": 0.243322,
+          "log_loss": 0.679621
+        }
+      },
+      "line_movement_signal": {
+        "2024-25": {
+          "moneyline": {
+            "n": 830,
+            "correlation": 0.0785,
+            "correlation_ci95": [
+              -0.0162,
+              0.1674
+            ],
+            "directional_hit_rate": 0.5277
+          },
+          "totals": {
+            "n": 758,
+            "correlation": 0.2858,
+            "correlation_ci95": [
+              0.2142,
+              0.3522
+            ],
+            "directional_hit_rate": 0.624
+          }
+        },
+        "2025-26": {
+          "moneyline": {
+            "n": 1301,
+            "correlation": 0.1814,
+            "correlation_ci95": [
+              0.0945,
+              0.2729
+            ],
+            "directional_hit_rate": 0.5742
+          },
+          "totals": {
+            "n": 1165,
+            "correlation": 0.247,
+            "correlation_ci95": [
+              0.188,
+              0.2985
+            ],
+            "directional_hit_rate": 0.5923
+          }
+        },
+        "2026-27": {
+          "moneyline": {
+            "n": 421,
+            "correlation": 0.187,
+            "correlation_ci95": [
+              0.0926,
+              0.2741
+            ],
+            "directional_hit_rate": 0.5392
+          },
+          "totals": {
+            "n": 376,
+            "correlation": 0.2374,
+            "correlation_ci95": [
+              0.1336,
+              0.3423
+            ],
+            "directional_hit_rate": 0.5399
+          }
+        },
+        "ALL": {
+          "moneyline": {
+            "n": 2552,
+            "correlation": 0.1421,
+            "correlation_ci95": [
+              0.0832,
+              0.2009
+            ],
+            "directional_hit_rate": 0.5533
+          },
+          "totals": {
+            "n": 2299,
+            "correlation": 0.2605,
+            "correlation_ci95": [
+              0.2176,
+              0.3039
+            ],
+            "directional_hit_rate": 0.5942
+          }
+        }
+      }
+    },
+    "betting": {
+      "bets": 12,
+      "settled": 12,
+      "won": 7,
+      "push_or_void": 0,
+      "flat_stake": {
+        "net_profit_pen": 4.0,
+        "roi_pct": 33.31,
+        "bootstrap_95": {
+          "n_settled": 12,
+          "n_matchday_blocks": 11,
+          "roi_ci_lower_95_pct": -47.1645,
+          "roi_ci_upper_95_pct": 93.4848,
+          "roi_ci_lower_90_pct": -28.521,
+          "roi_ci_upper_90_pct": 86.5551,
+          "compatible_with_zero_edge": true,
+          "method": "temporal_matchday_block_bootstrap"
+        },
+        "drawdown": {
+          "max_drawdown_pen": 2.5464,
+          "max_drawdown_pct": 2.4232,
+          "peak_bankroll_pen": 105.0842,
+          "ending_bankroll_pen": 103.9978
+        }
+      },
+      "kelly_stake": {
+        "final_bankroll_pen": 104.11,
+        "net_profit_pen": 4.11,
+        "total_staked_pen": 12.47,
+        "roi_pct": 32.93,
+        "mean_stake_pen": 1.04,
+        "drawdown": {
+          "max_drawdown_pen": 2.717,
+          "max_drawdown_pct": 2.5787,
+          "peak_bankroll_pen": 105.3634,
+          "ending_bankroll_pen": 104.1064
+        }
+      },
+      "clv": {
+        "mean_clv_ev_pct": -1.71,
+        "beat_close_rate": 0.3333,
+        "bootstrap_95_pct": {
+          "lower": -8.4415,
+          "upper": 5.0877
+        }
+      },
+      "multiple_testing": {
+        "trials_evaluated_count": 20,
+        "method": "bonferroni_one_sided_t",
+        "roi": {
+          "n_settled": 12,
+          "t_stat": 0.9596,
+          "raw_p_value": 0.178934,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        },
+        "clv": {
+          "n": 12,
+          "t_stat": -0.3615,
+          "raw_p_value": 0.637724,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        }
+      },
+      "by_market": {
+        "moneyline": {
+          "bets": 10,
+          "won": 5,
+          "roi_flat_pct": 21.7,
+          "roi_ci95": [
+            -72.6667,
+            103.1513
+          ],
+          "mean_clv_pct": -1.29,
+          "clv_ci95": [
+            -9.4034,
+            7.1688
+          ]
+        },
+        "total_points": {
+          "bets": 2,
+          "won": 2,
+          "roi_flat_pct": 91.39,
+          "roi_ci95": [
+            91.39,
+            91.39
+          ],
+          "mean_clv_pct": -3.808,
+          "clv_ci95": [
+            -8.5447,
+            0.928
+          ]
+        }
+      },
+      "by_season": {
+        "2024-25": {
+          "bets": 2,
+          "won": 2,
+          "roi_flat_pct": 91.39,
+          "roi_ci95": [
+            91.39,
+            91.39
+          ],
+          "mean_clv_pct": -3.808,
+          "clv_ci95": [
+            -8.5447,
+            0.928
+          ]
+        },
+        "2025-26": {
+          "bets": 7,
+          "won": 4,
+          "roi_flat_pct": 38.71,
+          "roi_ci95": [
+            -66.9317,
+            124.6978
+          ],
+          "mean_clv_pct": -2.019,
+          "clv_ci95": [
+            -12.3843,
+            7.9019
+          ]
+        },
+        "2026-27": {
+          "bets": 3,
+          "won": 1,
+          "roi_flat_pct": -18.0,
+          "roi_ci95": [
+            -100.0,
+            146.0
+          ],
+          "mean_clv_pct": 0.41,
+          "clv_ci95": [
+            -4.0631,
+            9.2294
+          ]
+        }
+      }
+    },
+    "holdout_partition": {
+      "frozen_protocol_id": "V9_FROZEN_2026_11_27",
+      "development_seasons": [
+        "2024-25",
+        "2025-26"
+      ],
+      "holdout_season": "2026-27",
+      "season_holdout_contaminated": true,
+      "development": {
+        "games": 2155,
+        "bets": 9,
+        "settled": 9,
+        "won": 6,
+        "roi_flat_pct": 50.42,
+        "mean_clv_pct": -2.416,
+        "moneyline_brier": 0.204737,
+        "multiple_testing": {
+          "trials_evaluated_count": 20,
+          "method": "bonferroni_one_sided_t",
+          "roi": {
+            "n_settled": 9,
+            "t_stat": 1.3005,
+            "raw_p_value": 0.114817,
+            "bonferroni_p_value": 1.0,
+            "significant_bonferroni_05": false
+          },
+          "clv": {
+            "n": 9,
+            "t_stat": -0.3863,
+            "raw_p_value": 0.64531,
+            "bonferroni_p_value": 1.0,
+            "significant_bonferroni_05": false
+          }
+        }
+      },
+      "untouched_holdout": {
+        "games": 424,
+        "bets": 3,
+        "settled": 3,
+        "won": 1,
+        "roi_flat_pct": -18.0,
+        "mean_clv_pct": 0.41,
+        "moneyline_brier": 0.220812,
+        "multiple_testing": {
+          "trials_evaluated_count": 20,
+          "method": "bonferroni_one_sided_t",
+          "roi": {
+            "n_settled": 3,
+            "t_stat": -0.2195,
+            "raw_p_value": 0.576691,
+            "bonferroni_p_value": 1.0,
+            "significant_bonferroni_05": false
+          },
+          "clv": {
+            "n": 3,
+            "t_stat": 0.0929,
+            "raw_p_value": 0.467219,
+            "bonferroni_p_value": 1.0,
+            "significant_bonferroni_05": false
+          }
+        }
+      },
+      "forward_holdout": {
+        "start_utc": "2026-11-27T00:00:00Z",
+        "games": 154,
+        "bets": 0,
+        "settled": 0,
+        "won": 0,
+        "roi_flat_pct": null,
+        "mean_clv_pct": null,
+        "moneyline_brier": 0.239746,
+        "multiple_testing": {
+          "trials_evaluated_count": 20,
+          "method": "bonferroni_one_sided_t",
+          "roi": {
+            "n_settled": 0,
+            "t_stat": null,
+            "raw_p_value": null,
+            "bonferroni_p_value": null,
+            "significant_bonferroni_05": false
+          },
+          "clv": {
+            "n": 0,
+            "t_stat": null,
+            "raw_p_value": null,
+            "bonferroni_p_value": null,
+            "significant_bonferroni_05": false
+          }
+        }
+      }
+    },
+    "uncapped_shadow": {
+      "bets": 507,
+      "settled": 507,
+      "won": 272,
+      "push_or_void": 0,
+      "net_profit_1u": 33.0241,
+      "roi_1u_pct": 6.51,
+      "mean_clv_pct": -0.494,
+      "beat_close_rate": 0.4832,
+      "multiple_testing": {
+        "trials_evaluated_count": 20,
+        "method": "bonferroni_one_sided_t",
+        "roi": {
+          "n_settled": 507,
+          "t_stat": 1.4427,
+          "raw_p_value": 0.074867,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        },
+        "clv": {
+          "n": 507,
+          "t_stat": -0.8725,
+          "raw_p_value": 0.808318,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        }
+      },
+      "by_market": {
+        "moneyline": {
+          "bets": 337,
+          "settled": 337,
+          "won": 175,
+          "roi_1u_pct": 5.16,
+          "mean_clv_pct": -2.249
+        },
+        "total_points": {
+          "bets": 170,
+          "settled": 170,
+          "won": 97,
+          "roi_1u_pct": 9.2,
+          "mean_clv_pct": 2.984
+        }
+      }
+    },
+    "totals_clv_targeted": {
+      "bets": 1608,
+      "settled": 1608,
+      "won": 862,
+      "push_or_void": 0,
+      "net_profit_1u": 41.7818,
+      "roi_1u_pct": 2.6,
+      "mean_clv_pct": -0.362,
+      "beat_close_rate": 0.4733,
+      "multiple_testing": {
+        "trials_evaluated_count": 20,
+        "method": "bonferroni_one_sided_t",
+        "roi": {
+          "n_settled": 1608,
+          "t_stat": 1.0913,
+          "raw_p_value": 0.137647,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        },
+        "clv": {
+          "n": 1608,
+          "t_stat": -1.0433,
+          "raw_p_value": 0.851505,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        }
+      },
+      "by_market": {
+        "total_points": {
+          "bets": 1608,
+          "settled": 1608,
+          "won": 862,
+          "roi_1u_pct": 2.6,
+          "mean_clv_pct": -0.362
+        }
+      },
+      "estimator": {
+        "intercept": -0.005504,
+        "slope": 15.404253,
+        "sample_size": 2155,
+        "is_active": true,
+        "holdout_excluded_from_fit": true
+      }
+    },
+    "bets_sample": [
+      {
+        "game_id": "ESPN_401705755_2025-04-13_IND_AT_CLE",
+        "matchday_date": "2025-04-13",
+        "season": "2024-25",
+        "market": "total_points",
+        "selection": "OVER",
+        "line_value": 227.5,
+        "decimal_odds": 1.9139,
+        "anchored_prob": 0.542208,
+        "calibrated_model_probability": 0.640693,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.3,
+        "effective_model_weight": 0.3,
+        "ev_unit": 0.037732,
+        "p_open": 0.5,
+        "p_close": 0.4778479356582178,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 0.9139,
+        "kelly_stake_pen": 1.03,
+        "kelly_net_profit_pen": 0.9413,
+        "status": "WON",
+        "clv_ev_pct": -8.5447
+      },
+      {
+        "game_id": "ESPN_401767816_2025-04-20_MIA_AT_CLE",
+        "matchday_date": "2025-04-20",
+        "season": "2024-25",
+        "market": "total_points",
+        "selection": "OVER",
+        "line_value": 214.5,
+        "decimal_odds": 1.9139,
+        "anchored_prob": 0.544338,
+        "calibrated_model_probability": 0.647792,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.3,
+        "effective_model_weight": 0.3,
+        "ev_unit": 0.041808,
+        "p_open": 0.5,
+        "p_close": 0.5273421664131048,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 0.9139,
+        "kelly_stake_pen": 1.15,
+        "kelly_net_profit_pen": 1.051,
+        "status": "WON",
+        "clv_ev_pct": 0.928
+      },
+      {
+        "game_id": "ESPN_401809506_2025-11-01_LAL_AT_MEM",
+        "matchday_date": "2025-11-01",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 2.6971,
+        "anchored_prob": 0.396456,
+        "calibrated_model_probability": 0.50357,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.069281,
+        "p_open": 0.3548,
+        "p_close": 0.5371,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 1.6971,
+        "kelly_stake_pen": 1.04,
+        "kelly_net_profit_pen": 1.765,
+        "status": "WON",
+        "clv_ev_pct": 44.8612
+      },
+      {
+        "game_id": "ESPN_401809508_2025-11-01_DEN_AT_POR",
+        "matchday_date": "2025-11-01",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "HOME",
+        "line_value": null,
+        "decimal_odds": 2.5593,
+        "anchored_prob": 0.415349,
+        "calibrated_model_probability": 0.521932,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.063003,
+        "p_open": 0.3739,
+        "p_close": 0.34,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 1.5593,
+        "kelly_stake_pen": 1.03,
+        "kelly_net_profit_pen": 1.6061,
+        "status": "WON",
+        "clv_ev_pct": -12.9838
+      },
+      {
+        "game_id": "ESPN_401810001_2025-11-02_HOU_AT_BOS",
+        "matchday_date": "2025-11-02",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "HOME",
+        "line_value": null,
+        "decimal_odds": 2.4549,
+        "anchored_prob": 0.431484,
+        "calibrated_model_probability": 0.538671,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.05925,
+        "p_open": 0.3898,
+        "p_close": 0.3724,
+        "result": "LOST",
+        "stake_pen": 1.0,
+        "net_profit_pen": -1.0,
+        "kelly_stake_pen": 1.07,
+        "kelly_net_profit_pen": -1.07,
+        "status": "LOST",
+        "clv_ev_pct": -8.5795
+      },
+      {
+        "game_id": "ESPN_401810010_2025-11-03_MIA_AT_LAL",
+        "matchday_date": "2025-11-03",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 2.7883,
+        "anchored_prob": 0.384691,
+        "calibrated_model_probability": 0.491383,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.072634,
+        "p_open": 0.34319999999999995,
+        "p_close": 0.36450000000000005,
+        "result": "LOST",
+        "stake_pen": 1.0,
+        "net_profit_pen": -1.0,
+        "kelly_stake_pen": 1.06,
+        "kelly_net_profit_pen": -1.06,
+        "status": "LOST",
+        "clv_ev_pct": 1.6335
+      },
+      {
+        "game_id": "ESPN_401810159_2025-11-30_ATL_AT_PHI",
+        "matchday_date": "2025-11-30",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 1.9841,
+        "anchored_prob": 0.523258,
+        "calibrated_model_probability": 0.62858,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.038196,
+        "p_open": 0.48229999999999995,
+        "p_close": 0.43810000000000004,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 0.9841,
+        "kelly_stake_pen": 1.0,
+        "kelly_net_profit_pen": 0.9841,
+        "status": "WON",
+        "clv_ev_pct": -13.0766
+      },
+      {
+        "game_id": "ESPN_401810247_2025-12-21_PHX_AT_GSW",
+        "matchday_date": "2025-12-21",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 2.7786,
+        "anchored_prob": 0.38523,
+        "calibrated_model_probability": 0.490221,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.0704,
+        "p_open": 0.34440000000000004,
+        "p_close": 0.32720000000000005,
+        "result": "LOST",
+        "stake_pen": 1.0,
+        "net_profit_pen": -1.0,
+        "kelly_stake_pen": 1.03,
+        "kelly_net_profit_pen": -1.03,
+        "status": "LOST",
+        "clv_ev_pct": -9.0842
+      },
+      {
+        "game_id": "ESPN_401869397_2026-04-22_HOU_AT_LAL",
+        "matchday_date": "2026-04-22",
+        "season": "2025-26",
+        "market": "moneyline",
+        "selection": "HOME",
+        "line_value": null,
+        "decimal_odds": 2.4695,
+        "anchored_prob": 0.428468,
+        "calibrated_model_probability": 0.533816,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.058102,
+        "p_open": 0.3875,
+        "p_close": 0.3365,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 1.4695,
+        "kelly_stake_pen": 1.02,
+        "kelly_net_profit_pen": 1.4989,
+        "status": "WON",
+        "clv_ev_pct": -16.9013
+      },
+      {
+        "game_id": "ESPN_401909093_2026-10-22_CLE_AT_PHI",
+        "matchday_date": "2026-10-22",
+        "season": "2026-27",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 2.4387,
+        "anchored_prob": 0.433174,
+        "calibrated_model_probability": 0.538022,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.056381,
+        "p_open": 0.39239999999999997,
+        "p_close": 0.44789999999999996,
+        "result": "LOST",
+        "stake_pen": 1.0,
+        "net_profit_pen": -1.0,
+        "kelly_stake_pen": 1.03,
+        "kelly_net_profit_pen": -1.03,
+        "status": "LOST",
+        "clv_ev_pct": 9.2294
+      },
+      {
+        "game_id": "ESPN_401909277_2026-10-30_CHA_AT_WAS",
+        "matchday_date": "2026-10-30",
+        "season": "2026-27",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 1.8745,
+        "anchored_prob": 0.551585,
+        "calibrated_model_probability": 0.657233,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.033946,
+        "p_open": 0.5105,
+        "p_close": 0.5118,
+        "result": "LOST",
+        "stake_pen": 1.0,
+        "net_profit_pen": -1.0,
+        "kelly_stake_pen": 1.01,
+        "kelly_net_profit_pen": -1.01,
+        "status": "LOST",
+        "clv_ev_pct": -4.0631
+      },
+      {
+        "game_id": "ESPN_401909907_2026-11-03_OKC_AT_CLE",
+        "matchday_date": "2026-11-03",
+        "season": "2026-27",
+        "market": "moneyline",
+        "selection": "AWAY",
+        "line_value": null,
+        "decimal_odds": 2.46,
+        "anchored_prob": 0.429731,
+        "calibrated_model_probability": 0.534469,
+        "p_push": 0.0,
+        "hours_to_tipoff": 12.0,
+        "scheduled_model_weight": 0.28,
+        "effective_model_weight": 0.28,
+        "ev_unit": 0.057138,
+        "p_open": 0.389,
+        "p_close": 0.39049999999999996,
+        "result": "WON",
+        "stake_pen": 1.0,
+        "net_profit_pen": 1.46,
+        "kelly_stake_pen": 1.0,
+        "kelly_net_profit_pen": 1.46,
+        "status": "WON",
+        "clv_ev_pct": -3.937
+      }
+    ],
+    "protocol": {
+      "kelly_fraction": 0.25,
+      "kelly_fraction_pct": 25.0,
+      "kelly_min_stake_pen": 1.0,
+      "kelly_max_stake_pen": 10.0,
+      "kelly_max_bankroll_fraction": 0.1,
+      "boxscores_games_loaded": 3064,
+      "zero_lookahead_verified": true
+    }
+  },
+  "main_bets": [
+    {
+      "game_id": "ESPN_401705755_2025-04-13_IND_AT_CLE",
+      "matchday_date": "2025-04-13",
+      "season": "2024-25",
+      "market": "total_points",
+      "selection": "OVER",
+      "line_value": 227.5,
+      "decimal_odds": 1.9139,
+      "anchored_prob": 0.542208,
+      "calibrated_model_probability": 0.640693,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.3,
+      "effective_model_weight": 0.3,
+      "ev_unit": 0.037732,
+      "p_open": 0.5,
+      "p_close": 0.4778479356582178,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 0.9139,
+      "kelly_stake_pen": 1.03,
+      "kelly_net_profit_pen": 0.9413,
+      "status": "WON",
+      "clv_ev_pct": -8.5447
+    },
+    {
+      "game_id": "ESPN_401767816_2025-04-20_MIA_AT_CLE",
+      "matchday_date": "2025-04-20",
+      "season": "2024-25",
+      "market": "total_points",
+      "selection": "OVER",
+      "line_value": 214.5,
+      "decimal_odds": 1.9139,
+      "anchored_prob": 0.544338,
+      "calibrated_model_probability": 0.647792,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.3,
+      "effective_model_weight": 0.3,
+      "ev_unit": 0.041808,
+      "p_open": 0.5,
+      "p_close": 0.5273421664131048,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 0.9139,
+      "kelly_stake_pen": 1.15,
+      "kelly_net_profit_pen": 1.051,
+      "status": "WON",
+      "clv_ev_pct": 0.928
+    },
+    {
+      "game_id": "ESPN_401809506_2025-11-01_LAL_AT_MEM",
+      "matchday_date": "2025-11-01",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 2.6971,
+      "anchored_prob": 0.396456,
+      "calibrated_model_probability": 0.50357,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.069281,
+      "p_open": 0.3548,
+      "p_close": 0.5371,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 1.6971,
+      "kelly_stake_pen": 1.04,
+      "kelly_net_profit_pen": 1.765,
+      "status": "WON",
+      "clv_ev_pct": 44.8612
+    },
+    {
+      "game_id": "ESPN_401809508_2025-11-01_DEN_AT_POR",
+      "matchday_date": "2025-11-01",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "HOME",
+      "line_value": null,
+      "decimal_odds": 2.5593,
+      "anchored_prob": 0.415349,
+      "calibrated_model_probability": 0.521932,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.063003,
+      "p_open": 0.3739,
+      "p_close": 0.34,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 1.5593,
+      "kelly_stake_pen": 1.03,
+      "kelly_net_profit_pen": 1.6061,
+      "status": "WON",
+      "clv_ev_pct": -12.9838
+    },
+    {
+      "game_id": "ESPN_401810001_2025-11-02_HOU_AT_BOS",
+      "matchday_date": "2025-11-02",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "HOME",
+      "line_value": null,
+      "decimal_odds": 2.4549,
+      "anchored_prob": 0.431484,
+      "calibrated_model_probability": 0.538671,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.05925,
+      "p_open": 0.3898,
+      "p_close": 0.3724,
+      "result": "LOST",
+      "stake_pen": 1.0,
+      "net_profit_pen": -1.0,
+      "kelly_stake_pen": 1.07,
+      "kelly_net_profit_pen": -1.07,
+      "status": "LOST",
+      "clv_ev_pct": -8.5795
+    },
+    {
+      "game_id": "ESPN_401810010_2025-11-03_MIA_AT_LAL",
+      "matchday_date": "2025-11-03",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 2.7883,
+      "anchored_prob": 0.384691,
+      "calibrated_model_probability": 0.491383,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.072634,
+      "p_open": 0.34319999999999995,
+      "p_close": 0.36450000000000005,
+      "result": "LOST",
+      "stake_pen": 1.0,
+      "net_profit_pen": -1.0,
+      "kelly_stake_pen": 1.06,
+      "kelly_net_profit_pen": -1.06,
+      "status": "LOST",
+      "clv_ev_pct": 1.6335
+    },
+    {
+      "game_id": "ESPN_401810159_2025-11-30_ATL_AT_PHI",
+      "matchday_date": "2025-11-30",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 1.9841,
+      "anchored_prob": 0.523258,
+      "calibrated_model_probability": 0.62858,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.038196,
+      "p_open": 0.48229999999999995,
+      "p_close": 0.43810000000000004,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 0.9841,
+      "kelly_stake_pen": 1.0,
+      "kelly_net_profit_pen": 0.9841,
+      "status": "WON",
+      "clv_ev_pct": -13.0766
+    },
+    {
+      "game_id": "ESPN_401810247_2025-12-21_PHX_AT_GSW",
+      "matchday_date": "2025-12-21",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 2.7786,
+      "anchored_prob": 0.38523,
+      "calibrated_model_probability": 0.490221,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.0704,
+      "p_open": 0.34440000000000004,
+      "p_close": 0.32720000000000005,
+      "result": "LOST",
+      "stake_pen": 1.0,
+      "net_profit_pen": -1.0,
+      "kelly_stake_pen": 1.03,
+      "kelly_net_profit_pen": -1.03,
+      "status": "LOST",
+      "clv_ev_pct": -9.0842
+    },
+    {
+      "game_id": "ESPN_401869397_2026-04-22_HOU_AT_LAL",
+      "matchday_date": "2026-04-22",
+      "season": "2025-26",
+      "market": "moneyline",
+      "selection": "HOME",
+      "line_value": null,
+      "decimal_odds": 2.4695,
+      "anchored_prob": 0.428468,
+      "calibrated_model_probability": 0.533816,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.058102,
+      "p_open": 0.3875,
+      "p_close": 0.3365,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 1.4695,
+      "kelly_stake_pen": 1.02,
+      "kelly_net_profit_pen": 1.4989,
+      "status": "WON",
+      "clv_ev_pct": -16.9013
+    },
+    {
+      "game_id": "ESPN_401909093_2026-10-22_CLE_AT_PHI",
+      "matchday_date": "2026-10-22",
+      "season": "2026-27",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 2.4387,
+      "anchored_prob": 0.433174,
+      "calibrated_model_probability": 0.538022,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.056381,
+      "p_open": 0.39239999999999997,
+      "p_close": 0.44789999999999996,
+      "result": "LOST",
+      "stake_pen": 1.0,
+      "net_profit_pen": -1.0,
+      "kelly_stake_pen": 1.03,
+      "kelly_net_profit_pen": -1.03,
+      "status": "LOST",
+      "clv_ev_pct": 9.2294
+    },
+    {
+      "game_id": "ESPN_401909277_2026-10-30_CHA_AT_WAS",
+      "matchday_date": "2026-10-30",
+      "season": "2026-27",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 1.8745,
+      "anchored_prob": 0.551585,
+      "calibrated_model_probability": 0.657233,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.033946,
+      "p_open": 0.5105,
+      "p_close": 0.5118,
+      "result": "LOST",
+      "stake_pen": 1.0,
+      "net_profit_pen": -1.0,
+      "kelly_stake_pen": 1.01,
+      "kelly_net_profit_pen": -1.01,
+      "status": "LOST",
+      "clv_ev_pct": -4.0631
+    },
+    {
+      "game_id": "ESPN_401909907_2026-11-03_OKC_AT_CLE",
+      "matchday_date": "2026-11-03",
+      "season": "2026-27",
+      "market": "moneyline",
+      "selection": "AWAY",
+      "line_value": null,
+      "decimal_odds": 2.46,
+      "anchored_prob": 0.429731,
+      "calibrated_model_probability": 0.534469,
+      "p_push": 0.0,
+      "hours_to_tipoff": 12.0,
+      "scheduled_model_weight": 0.28,
+      "effective_model_weight": 0.28,
+      "ev_unit": 0.057138,
+      "p_open": 0.389,
+      "p_close": 0.39049999999999996,
+      "result": "WON",
+      "stake_pen": 1.0,
+      "net_profit_pen": 1.46,
+      "kelly_stake_pen": 1.0,
+      "kelly_net_profit_pen": 1.46,
+      "status": "WON",
+      "clv_ev_pct": -3.937
+    }
+  ],
+  "sensitivity": {
+    "4.5%": {
+      "bets": 12,
+      "settled": 12,
+      "won": 7,
+      "push_or_void": 0,
+      "flat_stake": {
+        "net_profit_pen": 4.0,
+        "roi_pct": 33.31,
+        "bootstrap_95": {
+          "n_settled": 12,
+          "n_matchday_blocks": 11,
+          "roi_ci_lower_95_pct": -47.1645,
+          "roi_ci_upper_95_pct": 93.4848,
+          "roi_ci_lower_90_pct": -28.521,
+          "roi_ci_upper_90_pct": 86.5551,
+          "compatible_with_zero_edge": true,
+          "method": "temporal_matchday_block_bootstrap"
+        },
+        "drawdown": {
+          "max_drawdown_pen": 2.5464,
+          "max_drawdown_pct": 2.4232,
+          "peak_bankroll_pen": 105.0842,
+          "ending_bankroll_pen": 103.9978
+        }
+      },
+      "kelly_stake": {
+        "final_bankroll_pen": 104.11,
+        "net_profit_pen": 4.11,
+        "total_staked_pen": 12.47,
+        "roi_pct": 32.93,
+        "mean_stake_pen": 1.04,
+        "drawdown": {
+          "max_drawdown_pen": 2.717,
+          "max_drawdown_pct": 2.5787,
+          "peak_bankroll_pen": 105.3634,
+          "ending_bankroll_pen": 104.1064
+        }
+      },
+      "clv": {
+        "mean_clv_ev_pct": -1.71,
+        "beat_close_rate": 0.3333,
+        "bootstrap_95_pct": {
+          "lower": -8.4415,
+          "upper": 5.0877
+        }
+      },
+      "multiple_testing": {
+        "trials_evaluated_count": 20,
+        "method": "bonferroni_one_sided_t",
+        "roi": {
+          "n_settled": 12,
+          "t_stat": 0.9596,
+          "raw_p_value": 0.178934,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        },
+        "clv": {
+          "n": 12,
+          "t_stat": -0.3615,
+          "raw_p_value": 0.637724,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        }
+      },
+      "by_market": {
+        "moneyline": {
+          "bets": 10,
+          "won": 5,
+          "roi_flat_pct": 21.7,
+          "roi_ci95": [
+            -72.6667,
+            103.1513
+          ],
+          "mean_clv_pct": -1.29,
+          "clv_ci95": [
+            -9.4034,
+            7.1688
+          ]
+        },
+        "total_points": {
+          "bets": 2,
+          "won": 2,
+          "roi_flat_pct": 91.39,
+          "roi_ci95": [
+            91.39,
+            91.39
+          ],
+          "mean_clv_pct": -3.808,
+          "clv_ci95": [
+            -8.5447,
+            0.928
+          ]
+        }
+      },
+      "by_season": {
+        "2024-25": {
+          "bets": 2,
+          "won": 2,
+          "roi_flat_pct": 91.39,
+          "roi_ci95": [
+            91.39,
+            91.39
+          ],
+          "mean_clv_pct": -3.808,
+          "clv_ci95": [
+            -8.5447,
+            0.928
+          ]
+        },
+        "2025-26": {
+          "bets": 7,
+          "won": 4,
+          "roi_flat_pct": 38.71,
+          "roi_ci95": [
+            -66.9317,
+            124.6978
+          ],
+          "mean_clv_pct": -2.019,
+          "clv_ci95": [
+            -12.3843,
+            7.9019
+          ]
+        },
+        "2026-27": {
+          "bets": 3,
+          "won": 1,
+          "roi_flat_pct": -18.0,
+          "roi_ci95": [
+            -100.0,
+            146.0
+          ],
+          "mean_clv_pct": 0.41,
+          "clv_ci95": [
+            -4.0631,
+            9.2294
+          ]
+        }
+      }
+    },
+    "2.5%": {
+      "bets": 250,
+      "settled": 250,
+      "won": 142,
+      "push_or_void": 0,
+      "flat_stake": {
+        "net_profit_pen": 25.24,
+        "roi_pct": 10.1,
+        "bootstrap_95": {
+          "n_settled": 250,
+          "n_matchday_blocks": 185,
+          "roi_ci_lower_95_pct": -2.9236,
+          "roi_ci_upper_95_pct": 22.7652,
+          "roi_ci_lower_90_pct": -1.3668,
+          "roi_ci_upper_90_pct": 20.7915,
+          "compatible_with_zero_edge": true,
+          "method": "temporal_matchday_block_bootstrap"
+        },
+        "drawdown": {
+          "max_drawdown_pen": 9.3383,
+          "max_drawdown_pct": 7.8764,
+          "peak_bankroll_pen": 130.3798,
+          "ending_bankroll_pen": 125.2442
+        }
+      },
+      "kelly_stake": {
+        "final_bankroll_pen": 133.53,
+        "net_profit_pen": 33.53,
+        "total_staked_pen": 341.66,
+        "roi_pct": 9.81,
+        "mean_stake_pen": 1.37,
+        "drawdown": {
+          "max_drawdown_pen": 14.7365,
+          "max_drawdown_pct": 10.2696,
+          "peak_bankroll_pen": 143.496,
+          "ending_bankroll_pen": 133.532
+        }
+      },
+      "clv": {
+        "mean_clv_ev_pct": 0.753,
+        "beat_close_rate": 0.528,
+        "bootstrap_95_pct": {
+          "lower": -0.95,
+          "upper": 2.4632
+        }
+      },
+      "multiple_testing": {
+        "trials_evaluated_count": 20,
+        "method": "bonferroni_one_sided_t",
+        "roi": {
+          "n_settled": 250,
+          "t_stat": 1.6061,
+          "raw_p_value": 0.054758,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        },
+        "clv": {
+          "n": 250,
+          "t_stat": 0.9038,
+          "raw_p_value": 0.183482,
+          "bonferroni_p_value": 1.0,
+          "significant_bonferroni_05": false
+        }
+      },
+      "by_market": {
+        "moneyline": {
+          "bets": 193,
+          "won": 108,
+          "roi_flat_pct": 8.24,
+          "roi_ci95": [
+            -6.7341,
+            22.9591
+          ],
+          "mean_clv_pct": -0.117,
+          "clv_ci95": [
+            -1.9323,
+            1.5282
+          ]
+        },
+        "total_points": {
+          "bets": 57,
+          "won": 34,
+          "roi_flat_pct": 16.39,
+          "roi_ci95": [
+            -5.9275,
+            37.7594
+          ],
+          "mean_clv_pct": 3.7,
+          "clv_ci95": [
+            -0.6871,
+            8.6767
+          ]
+        }
+      },
+      "by_season": {
+        "2024-25": {
+          "bets": 88,
+          "won": 54,
+          "roi_flat_pct": 18.06,
+          "roi_ci95": [
+            -1.6789,
+            36.4009
+          ],
+          "mean_clv_pct": 1.874,
+          "clv_ci95": [
+            -0.8977,
+            4.5859
+          ]
+        },
+        "2025-26": {
+          "bets": 118,
+          "won": 65,
+          "roi_flat_pct": 7.73,
+          "roi_ci95": [
+            -13.0633,
+            26.7166
+          ],
+          "mean_clv_pct": -0.4,
+          "clv_ci95": [
+            -3.0276,
+            2.3971
+          ]
+        },
+        "2026-27": {
+          "bets": 44,
+          "won": 23,
+          "roi_flat_pct": 0.52,
+          "roi_ci95": [
+            -26.4282,
+            27.067
+          ],
+          "mean_clv_pct": 1.606,
+          "clv_ci95": [
+            -1.9252,
+            5.126
+          ]
+        }
+      }
+    },
+    "6.0%": {
+      "bets": 0,
+      "settled": 0,
+      "won": 0,
+      "push_or_void": 0,
+      "flat_stake": {
+        "net_profit_pen": 0,
+        "roi_pct": null,
+        "bootstrap_95": {},
+        "drawdown": {
+          "max_drawdown_pen": 0.0,
+          "max_drawdown_pct": 0.0,
+          "peak_bankroll_pen": 100.0,
+          "ending_bankroll_pen": 100.0
+        }
+      },
+      "kelly_stake": {
+        "final_bankroll_pen": 100.0,
+        "net_profit_pen": 0.0,
+        "total_staked_pen": 0,
+        "roi_pct": null,
+        "mean_stake_pen": null,
+        "drawdown": {
+          "max_drawdown_pen": 0.0,
+          "max_drawdown_pct": 0.0,
+          "peak_bankroll_pen": 100.0,
+          "ending_bankroll_pen": 100.0
+        }
+      },
+      "clv": {
+        "mean_clv_ev_pct": null,
+        "beat_close_rate": null,
+        "bootstrap_95_pct": {}
+      },
+      "multiple_testing": {
+        "trials_evaluated_count": 20,
+        "method": "bonferroni_one_sided_t",
+        "roi": {
+          "n_settled": 0,
+          "t_stat": null,
+          "raw_p_value": null,
+          "bonferroni_p_value": null,
+          "significant_bonferroni_05": false
+        },
+        "clv": {
+          "n": 0,
+          "t_stat": null,
+          "raw_p_value": null,
+          "bonferroni_p_value": null,
+          "significant_bonferroni_05": false
+        }
+      },
+      "by_market": {},
+      "by_season": {}
+    }
+  }
+}
