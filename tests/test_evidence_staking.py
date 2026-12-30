@@ -23,7 +23,10 @@ def _seed(
     ev_pct: float = 4.5,
     rejection_reason: str = "KELLY_STAKE_BELOW_MINIMUM",
     prefix: str = "G",
+    model_version_id: str | None = None,
 ) -> None:
+    # Production reads the evidence of the active model version only.
+    version = model_version_id or load_config().model.version_id
     for i in range(n_games):
         gid = f"{prefix}_{market}_{i}"
         db.execute_insert(
@@ -43,11 +46,11 @@ def _seed(
                 model_version_id, odds_provider, decimal_odds, raw_probability, calibrated_probability,
                 ev_unit, ev_pct, hypothetical_kelly_stake_pen, decision_status, rejection_reason,
                 clv_pct, status, hypothetical_unit_profit, emitted_at, source_type
-            ) VALUES (?, NULL, ?, '2026-11-10', ?, 'HOME', NULL, 'v_test', 'Pinnacle', 1.9, 0.55, 0.55,
+            ) VALUES (?, NULL, ?, '2026-11-10', ?, 'HOME', NULL, ?, 'Pinnacle', 1.9, 0.55, 0.55,
                       ?, ?, 1.0, 'NO_BET', ?, ?, 'WON', 0.9,
                       '2026-11-09T20:00:00Z', 'OBSERVED')
             """,
-            (f"SHD_{gid}", gid, market, ev_pct / 100.0, ev_pct, rejection_reason, clv + 0.2 * (i % 3)),
+            (f"SHD_{gid}", gid, market, version, ev_pct / 100.0, ev_pct, rejection_reason, clv + 0.2 * (i % 3)),
         )
 
 
@@ -118,3 +121,18 @@ def test_daily_report_shows_evidence_and_forward_holdout(tmp_path: Path) -> None
     assert "`total_points` | 12 (12)" in text and "`NO_EDGE` | ×0.50" in text
     assert "`11` partidos, `0` apuestas" in text
     assert "sin backtest disponible" in "\n".join(_evidence_section(db, tmp_path / "missing.json"))
+
+
+def test_evidence_counts_only_the_active_model_and_bettable_prices(tmp_path: Path) -> None:
+    """December 2026: the totals verdict rested on the retired V8's games and the moneyline verdict on
+    longshots above the 2.80 cap, which the policy can never bet; both halved the active model's stakes."""
+    db = DatabaseManager(tmp_path / "evidence_scope.sqlite3")
+    _seed(db, 12, "total_points", clv=-3.0, model_version_id="model_f_ensemble_v8", prefix="V8")
+    _seed(db, 12, "moneyline", clv=-3.0, rejection_reason="EXCESSIVE_LONGSHOT_VARIANCE", prefix="LONG")
+    assert clv_evidence_by_market(db)["total_points"]["verdict"] == "NO_EDGE"  # unscoped view keeps history
+    active = load_config().model.version_id
+    scoped = clv_evidence_by_market(db, model_version_id=active)
+    assert "total_points" not in scoped and "moneyline" not in scoped
+    engine = build_production_engine(db)
+    assert engine._evidence_kelly_multiplier("total_points") == (1.0, None)
+    assert engine._evidence_kelly_multiplier("moneyline") == (1.0, None)

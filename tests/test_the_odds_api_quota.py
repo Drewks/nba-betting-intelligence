@@ -199,8 +199,12 @@ def test_espn_adapter_skips_the_odds_api_for_completed_past_dates(
     adapter.fetch_games_and_odds(date_str="2026-11-22", as_of_utc="2026-11-23T15:00:00Z")
     assert odds_calls == 0
 
+    # A game 34 h ahead does not spend credits yet (the earliest decision window is 8-12 h before tip)...
     current_payload = pre_payload
     adapter.fetch_games_and_odds(date_str="2026-11-24", as_of_utc="2026-11-23T15:00:00Z")
+    assert odds_calls == 0
+    # ...one 10 h ahead does.
+    adapter.fetch_games_and_odds(date_str="2026-11-24", as_of_utc="2026-11-24T15:00:00Z")
     assert odds_calls == 1
 
 

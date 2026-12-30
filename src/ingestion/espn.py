@@ -9,7 +9,7 @@ V2 Structured Adapter for ESPN's public NBA API + optional TheOddsAPI multi-book
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 import math
@@ -85,15 +85,37 @@ def map_espn_status(status_obj: dict[str, Any] | None) -> str:
     return IN_PROGRESS_STATUS
 
 
-def _has_upcoming_events(payload: dict[str, Any], now_utc: str) -> bool:
-    """Returns True only when the ESPN scoreboard payload contains at least one non-completed pre-tipoff event."""
+# TheOddsAPI's free plan has 500 credits a month and every call costs 2 (450 were used by 2026-12-30).
+# Its extra bookmaker quotes are only fetched when a game starts within this many hours: the market
+# anchor schedule's horizon is 12 h and the earliest decision window (morning) is 8-12 h before tip,
+# so a delayed cron that fires a day ahead no longer spends credits. Pinnacle and ESPN quotes are free.
+THE_ODDS_API_MAX_LEAD_HOURS = 13.0
+
+
+def _event_start_utc(event: dict[str, Any]) -> str:
+    raw_date = str(event.get("date") or "")
+    return (raw_date[:-1] + ":00Z") if (len(raw_date) == 17 and raw_date.endswith("Z")) else raw_date
+
+
+def _has_upcoming_events(payload: dict[str, Any], now_utc: str, within_hours: float | None = None) -> bool:
+    """
+    Returns True only when the ESPN scoreboard payload contains at least one non-completed pre-tipoff event
+    (with `within_hours`, one whose known start is at most that many hours away).
+    """
+    horizon_utc: str | None = None
+    if within_hours is not None:
+        try:
+            horizon_utc = (parse_iso_utc(now_utc) + timedelta(hours=float(within_hours))).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except Exception:
+            horizon_utc = None
     for event in payload.get("events", []):
         comp = (event.get("competitions") or [{}])[0]
         state = str(((comp.get("status") or {}).get("type") or {}).get("state") or "").strip().lower()
         if state == "post":
             continue
-        raw_date = str(event.get("date") or "")
-        start_time = (raw_date[:-1] + ":00Z") if (len(raw_date) == 17 and raw_date.endswith("Z")) else raw_date
+        start_time = _event_start_utc(event)
+        if horizon_utc is not None and start_time and start_time > horizon_utc:
+            continue
         if state == "pre" or (start_time and start_time > now_utc):
             return True
     return False
@@ -314,7 +336,7 @@ class ESPNPublicAdapter(BaseNBADataAdapter):
         if (
             self.enrich_with_the_odds_api
             and self.odds_api_helper.is_configured()
-            and _has_upcoming_events(payload, now_utc)
+            and _has_upcoming_events(payload, now_utc, within_hours=THE_ODDS_API_MAX_LEAD_HOURS)
         ):
             # Pass `as_of_utc` (`None` on live runs) so TheOddsAPI stamps the cache entry with its actual HTTP
             # response time rather than the pre-ESPN call-entry clock.

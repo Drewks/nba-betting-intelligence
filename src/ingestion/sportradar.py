@@ -10,6 +10,7 @@ import json
 import logging
 import os
 from typing import Any
+import urllib.error
 import urllib.request
 
 from src.config import load_config
@@ -17,6 +18,10 @@ from src.ingestion.base import AdapterUnavailableError, BaseNBADataAdapter
 from src.ingestion.normalizer import normalize_team_code
 
 logger = logging.getLogger(__name__)
+
+
+class _AuthRejected(Exception):
+    """The API key was already refused (HTTP 401/403) by an earlier endpoint of the same fetch."""
 
 
 def resolve_nba_season_year(now_utc: datetime | None = None) -> int:
@@ -91,6 +96,9 @@ class SportradarAdapter(BaseNBADataAdapter):
         injury_penalties: dict[str, float] = {}
         injury_documents: list[dict[str, str]] = []
         team_splits: dict[str, dict[str, float]] = {}
+        # HTTP status of a rejected key (401/403). In December 2026 every call returned 403 (165 runs) and the
+        # adapter reported CONFIGURED_RATE_LIMITED: the key is refused, so the next endpoints are not called.
+        auth_rejected: int | None = None
 
         # 1. Official League Injuries (1 request)
         inj_url = f"https://api.sportradar.com/nba/{self.access_level}/v8/en/league/injuries.json"
@@ -119,6 +127,10 @@ class SportradarAdapter(BaseNBADataAdapter):
                                     "captured_at": upd,
                                 }
                             )
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                auth_rejected = exc.code
+            logger.warning(f"Failed to fetch Sportradar injuries: {exc}")
         except Exception as exc:
             logger.warning(f"Failed to fetch Sportradar injuries: {exc}")
 
@@ -126,6 +138,8 @@ class SportradarAdapter(BaseNBADataAdapter):
         season_yr = self.season_year if self.season_year is not None else resolve_nba_season_year()
         std_url = f"https://api.sportradar.com/nba/{self.access_level}/v8/en/seasons/{season_yr}/REG/standings.json"
         try:
+            if auth_rejected is not None:
+                raise _AuthRejected(auth_rejected)
             req = urllib.request.Request(std_url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0", "x-api-key": self.api_key})
             with urllib.request.urlopen(req, timeout=10) as resp:
                 std_data = json.loads(resp.read().decode("utf-8"))
@@ -147,13 +161,19 @@ class SportradarAdapter(BaseNBADataAdapter):
                             "points_for": float(t_rec.get("points_for", 114.5)),
                             "points_against": float(t_rec.get("points_against", 114.5)),
                         }
+        except _AuthRejected:
+            pass
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                auth_rejected = exc.code
+            logger.warning(f"Failed to fetch Sportradar standings: {exc}")
         except Exception as exc:
             logger.warning(f"Failed to fetch Sportradar standings: {exc}")
 
         # 3. Synergy Basketball Telemetry Integration (enabled declaratively when subscription permits)
         synergy_teams_loaded = 0
         synergy_events_loaded = 0
-        if self.synergy_enabled:
+        if self.synergy_enabled and auth_rejected is None:
             syn_teams_url = f"https://api.sportradar.com/synergy-basketball/{self.access_level}/nba/teams.json"
             try:
                 req = urllib.request.Request(syn_teams_url, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0", "x-api-key": self.api_key})
@@ -214,7 +234,11 @@ class SportradarAdapter(BaseNBADataAdapter):
             except Exception as exc:
                 logger.warning(f"Failed to fetch Synergy game events: {exc}")
 
-        if not (injury_penalties or injury_documents or team_splits or synergy_teams_loaded):
+        if auth_rejected is not None and not (injury_penalties or injury_documents or team_splits):
+            # The key is refused (expired trial, wrong access level or revoked), not rate limited: retrying
+            # does not help, renewing the key or removing the SPORTRADAR_API_KEY secret does.
+            status_str = f"AUTH_FORBIDDEN_HTTP_{auth_rejected}"
+        elif not (injury_penalties or injury_documents or team_splits or synergy_teams_loaded):
             status_str = "CONFIGURED_RATE_LIMITED"
         elif self.synergy_enabled:
             status_str = (
