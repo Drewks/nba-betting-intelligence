@@ -49,6 +49,7 @@ from src.features.official_availability import build_official_availability_overr
 from src.features.team_ratings import apply_pregame_team_ratings
 from src.ingestion.adapters import DataSourceRouter, ESPNPublicAdapter
 from src.ingestion.boxscores import backfill_boxscores, load_boxscores
+from src.ingestion.router import NoGamesScheduledError
 from src.ingestion.live_peru_scraper import LivePeruOddsScraper
 from src.models.statistical_models import BaselineModel, EnsembleStackingModel
 from src.orchestrator import Orchestrator
@@ -281,6 +282,9 @@ def run_incremental_cloud_cycle(mode: str = "auto", db_path: Path | str | None =
             ingest_res = scout.ingest_and_validate_dataset(router, date_str=dt_str)
             pregame_live_profiles.update(ingest_res.get("pregame_live_profiles") or {})
             ingested_dates.append(dt_str)
+        except NoGamesScheduledError:
+            # A date without NBA games is not a failure (December 2026: 37 warnings, all on such dates).
+            logger.info(f"Sin partidos NBA programados para {dt_str}; nada que ingerir.")
         except Exception as exc:
             logger.warning(f"Ingestion failed for date {dt_str}: {exc}")
 

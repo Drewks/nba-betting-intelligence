@@ -386,7 +386,6 @@ def test_decision_time_market_ignores_later_snapshots_and_quotes_production_woul
     assert market.consensus_prob("moneyline", "HOME", None) == pytest.approx(pinnacle_home, abs=1e-9)
     assert market.consensus_prob("total_points", "OVER", 224.5) == pytest.approx(devig_shin(1.91, 1.91)[0], abs=1e-9)
     assert market.consensus_prob("spread", "HOME", -3.5) is None
-    # Steam: every snapshot up to the decision, from the first (the stale quote) to the newest.
-    lowvig_home = devig_shin(1.70, 2.25)[0]
-    assert market.steam_delta("moneyline", "HOME") == pytest.approx(round(pinnacle_home - lowvig_home, 6), abs=1e-9)
+    # Steam: one book's own move (Pinnacle preferred); another book's stale quote is not a move.
+    assert market.steam_delta("moneyline", "HOME") == 0.0
     assert market.steam_delta("spread", "HOME") == 0.0

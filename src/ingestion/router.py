@@ -9,6 +9,12 @@ from typing import Any
 
 from src.ingestion.base import AdapterUnavailableError, BaseNBADataAdapter
 
+ZERO_GAMES_REASON = "Returned 0 games for requested query"
+
+
+class NoGamesScheduledError(AdapterUnavailableError):
+    """Every adapter answered and none had a game for the date (holidays, All-Star break): not an outage."""
+
 
 class DataSourceRouter:
     """Routes data requests through prioritized interchangeable adapters with automatic failover."""
@@ -37,7 +43,7 @@ class DataSourceRouter:
                 errors.append(
                     {
                         "provider": adapter.provider_name,
-                        "reason": "Returned 0 games for requested query",
+                        "reason": ZERO_GAMES_REASON,
                     }
                 )
             except Exception as exc:
@@ -47,4 +53,6 @@ class DataSourceRouter:
                         "reason": str(exc),
                     }
                 )
+        if errors and all(e["reason"] == ZERO_GAMES_REASON for e in errors):
+            raise NoGamesScheduledError(f"All configured adapters failed: {errors}")
         raise AdapterUnavailableError(f"All configured adapters failed: {errors}")

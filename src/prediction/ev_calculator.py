@@ -242,17 +242,29 @@ def compute_market_consensus(odds_rows: list[dict[str, Any]], method: str = "shi
     return out
 
 
-def compute_line_steam(odds_history: list[dict[str, Any]]) -> dict[tuple[str, str], dict[str, float]]:
+def compute_line_steam(
+    odds_history: list[dict[str, Any]],
+    excluded_provider_markers: tuple[str, ...] = ("(Best of",),
+) -> dict[tuple[str, str], dict[str, float]]:
     """
     Computes chronological line movement ("Steam Move" velocity) per (market, selection)
-    across ordered pre-game odds_snapshots:
+    across the ordered pre-game odds_snapshots of ONE book (a sharp book when available, Pinnacle first):
         steam_delta = p_fair_latest - p_fair_opening
     Positive steam_delta (> 0) indicates sharp money steaming toward this selection (implied fair prob rising).
     Negative steam_delta (< 0) indicates market steaming against this selection.
+
+    Open and latest come from the same book. Mixing books read the gap between a soft book's opening
+    price and Pinnacle's latest price as a "move": on 2026-12-30 CHI @ ATL got a false -3.7 pt adverse
+    steam (Te Apuesto 00:11 vs Pinnacle 04:15) that cut the model weight from 0.28 to 0.20, and in
+    December 154 of 1,490 moneyline weights were modulated by such gaps. Cross-book "(Best of N books)"
+    aggregates are not a book's own price and are skipped.
     """
     ordered = sorted(odds_history, key=lambda r: str(r.get("captured_at", "")))
-    by_side: dict[tuple[str, str], list[float]] = {}
+    by_side_book: dict[tuple[str, str], dict[str, list[float]]] = {}
     for o in ordered:
+        provider = str(o.get("provider") or "")
+        if any(marker in provider for marker in excluded_provider_markers):
+            continue
         dec = o.get("decimal_odds")
         cp = o.get("counterpart_decimal_odds")
         if dec is None or float(dec) <= 1.0:
@@ -262,10 +274,12 @@ def compute_line_steam(odds_history: list[dict[str, Any]]) -> dict[tuple[str, st
         else:
             p_f = calculate_implied_prob_gross(float(dec))
         key = (str(o.get("market", "")), str(o.get("selection", "")))
-        by_side.setdefault(key, []).append(p_f)
+        by_side_book.setdefault(key, {}).setdefault(canonical_bookmaker_name(provider), []).append(p_f)
 
     out: dict[tuple[str, str], dict[str, float]] = {}
-    for key, probs in by_side.items():
+    for key, books in by_side_book.items():
+        sharp = {b: v for b, v in books.items() if any(k in b for k in SHARP_BOOK_KEYWORDS)}
+        _, probs = max((sharp or books).items(), key=lambda kv: (kv[0] == "pinnacle", len(kv[1])))
         p_open = probs[0]
         p_latest = probs[-1]
         out[key] = {

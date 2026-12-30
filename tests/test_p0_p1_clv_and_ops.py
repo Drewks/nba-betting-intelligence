@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 import yaml
 
+from src.config import load_config
 from src.evaluation.clv import compute_bet_clv, index_closing_rows
 from src.ingestion.closing_capture import capture_closing_window
 from src.ingestion.nba_injury_report import parse_nba_injury_pdf_bytes
@@ -144,6 +145,8 @@ def test_persist_closing_lines_promotes_only_latest_main_line_and_skips_disabled
 def test_evidence_staking_excludes_non_bet_rejects_and_uses_live_line_adjusted_clv(tmp_path: Path) -> None:
     """EV_BELOW_THRESHOLD / MODEL_MARKET_DISAGREEMENT rejects never trigger NO_EDGE; moved closes heal stale stored CLV."""
     db = DatabaseManager(tmp_path / "ev_filter.sqlite3")
+    # Production reads the evidence of the active model version only.
+    active_version = load_config().model.version_id
     for i in range(12):
         gid = f"G_REJ_{i}"
         db.execute_insert(
@@ -164,11 +167,11 @@ def test_evidence_staking_excludes_non_bet_rejects_and_uses_live_line_adjusted_c
                 model_version_id, odds_provider, decimal_odds, raw_probability, calibrated_probability,
                 ev_unit, ev_pct, hypothetical_kelly_stake_pen, decision_status, rejection_reason,
                 clv_pct, status, hypothetical_unit_profit, emitted_at, source_type
-            ) VALUES (?, NULL, ?, '2026-11-15', 'moneyline', 'HOME', NULL, 'v8', 'Pinnacle [LIVE_API]', 1.9, 0.53, 0.53,
+            ) VALUES (?, NULL, ?, '2026-11-15', 'moneyline', 'HOME', NULL, ?, 'Pinnacle [LIVE_API]', 1.9, 0.53, 0.53,
                       0.007, 0.7, 0.2, 'NO_BET', 'EV_BELOW_THRESHOLD', -4.0, 'LOST', -1.0,
                       '2026-11-15T18:00:00Z', 'OBSERVED')
             """,
-            (f"SHD_REJ_{i}", gid),
+            (f"SHD_REJ_{i}", gid, active_version),
         )
         # 12 eligible total_points candidates whose stored clv_pct was corrupted (-3.26) by old exact-line bug,
         # while the real observed closing line moved 1.5 pts in our favor (234.5 -> 233.0)!
@@ -179,11 +182,11 @@ def test_evidence_staking_excludes_non_bet_rejects_and_uses_live_line_adjusted_c
                 model_version_id, odds_provider, decimal_odds, raw_probability, calibrated_probability,
                 ev_unit, ev_pct, hypothetical_kelly_stake_pen, decision_status, rejection_reason,
                 clv_pct, status, hypothetical_unit_profit, emitted_at, source_type
-            ) VALUES (?, NULL, ?, '2026-11-15', 'total_points', 'UNDER', 234.5, 'v8', 'Pinnacle [LIVE_API]', 1.93, 0.54, 0.54,
+            ) VALUES (?, NULL, ?, '2026-11-15', 'total_points', 'UNDER', 234.5, ?, 'Pinnacle [LIVE_API]', 1.93, 0.54, 0.54,
                       0.042, 4.2, 1.1, 'BET_PLACED', 'QUALIFIED_POSITIVE_EV', -3.26, 'WON', 0.93,
                       '2026-11-15T18:00:00Z', 'OBSERVED')
             """,
-            (f"SHD_TOT_{i}", gid),
+            (f"SHD_TOT_{i}", gid, active_version),
         )
         db.insert_odds_snapshot(
             {

@@ -12,6 +12,7 @@ Supports running as a continuous background daemon, or executing specific window
 from __future__ import annotations
 
 import argparse
+import hashlib
 import inspect
 import json
 from datetime import datetime, timezone, timedelta
@@ -489,9 +490,24 @@ class NBADailyScheduler:
             settled_parlays=settled_parlays,
         )
 
+        # Delayed crons often route two runs of one night to this window 40-60 min apart (December 2026:
+        # 48 summaries for 29 matchdays). A summary is sent once per matchday and content: a later run that
+        # settles more selections sends an updated one, a repeat with the same content is skipped.
+        settled_ids = sorted(
+            [f"BET:{b.get('bet_id')}" for b in settled_today]
+            + [f"PROP:{p.get('prop_id')}" for p in settled_props_today]
+            + [f"PARLAY:{pl.get('parlay_id') or pl.get('bet_id')}" for pl in settled_parlays]
+        )
+        content_digest = hashlib.sha256("|".join(settled_ids).encode("utf-8")).hexdigest()[:12]
+        summary_key = f"SETTLEMENT_SUMMARY:{today_str}:{content_digest}"
         if self.bot.is_live:
-            self.bot.send_raw_message(report_msg)
-            logger.info("📲 [TELEGRAM] Resumen diario de liquidación enviado exitosamente a tu chat.")
+            sent_keys = load_dispatched_alert_keys(self.alert_state_path)
+            if summary_key in sent_keys:
+                logger.info(f"📲 [TELEGRAM] Resumen de liquidación de {today_str} ya enviado con este contenido; no se repite.")
+            elif self.bot.send_raw_message(report_msg):
+                sent_keys.add(summary_key)
+                save_dispatched_alert_keys(sent_keys, self.alert_state_path)
+                logger.info("📲 [TELEGRAM] Resumen diario de liquidación enviado exitosamente a tu chat.")
         else:
             logger.info(f"ℹ️ [TELEGRAM DRY-RUN]:\n{report_msg}")
 

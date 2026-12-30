@@ -162,12 +162,21 @@ class PaperTradingEngine:
             return 1.0, None
         cache = self._evidence_cache
         if cache is None:
-            from src.paper_trading.shadow_ledger import clv_evidence_by_market
-
-            cache = clv_evidence_by_market(self.db)
-            self._evidence_cache = cache
+            cache = self._load_evidence_cache()
         verdict = (cache.get(market) or {}).get("verdict")
         return cfg.multiplier(verdict), verdict
+
+    def _load_evidence_cache(self) -> dict[str, dict[str, Any]]:
+        """Per-market CLV evidence of the ACTIVE model version's shadow signals (version-isolated)."""
+        from src.paper_trading.shadow_ledger import clv_evidence_by_market
+
+        try:
+            active_version: str | None = load_config().model.version_id
+        except Exception:
+            active_version = None
+        cache = clv_evidence_by_market(self.db, model_version_id=active_version)
+        self._evidence_cache = cache
+        return cache
 
     def _resolve_allocation_evidence(self, market: str) -> tuple[float, str | None]:
         """Resolves `(rank_multiplier, clv_verdict)` for evidence-guided cross-market allocation."""
@@ -175,10 +184,7 @@ class PaperTradingEngine:
             return 1.0, None
         cache = self._evidence_cache
         if cache is None:
-            from src.paper_trading.shadow_ledger import clv_evidence_by_market
-
-            cache = clv_evidence_by_market(self.db)
-            self._evidence_cache = cache
+            cache = self._load_evidence_cache()
         verdict = (cache.get(market) or {}).get("verdict")
         cfg = self.evidence_staking
         if cfg is not None and cfg.enabled:

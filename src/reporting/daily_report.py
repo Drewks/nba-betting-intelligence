@@ -34,7 +34,7 @@ def _evidence_section(db: DatabaseManager, backtest_json_path: Path | None = Non
         "| Mercado | Partidos (señales) | CLV medio | IC95 (t, por partido) | Veredicto | Kelly aplicado |",
         "| :--- | ---: | ---: | :--- | :--- | ---: |",
     ]
-    evidence = clv_evidence_by_market(db)
+    evidence = clv_evidence_by_market(db, model_version_id=cfg.model.version_id)
     if not evidence:
         lines.append("| — | 0 | n/d | n/d | `INSUFFICIENT_SAMPLE` | ×1.00 |")
     for market in sorted(evidence):
@@ -97,8 +97,17 @@ def generate_daily_report(
         """,
         (target_date,),
     )
+    # Every cycle re-prices the slate, so the same contract appears once per cycle. The Top 10 shows each
+    # game's latest cycle (the prices on the board now) and the NO_BET sample the latest decisions; mixing
+    # cycles listed CHI @ ATL at +2.52% (04:54 quote) next to its 04:15 decision at 1.88% on 2026-12-30.
+    latest_cycle_by_game: dict[str, str] = {}
+    for p in preds:
+        gid, emitted = str(p["game_id"]), str(p.get("emitted_at") or "")
+        if emitted > latest_cycle_by_game.get(gid, ""):
+            latest_cycle_by_game[gid] = emitted
+    top_preds = [p for p in preds if str(p.get("emitted_at") or "") == latest_cycle_by_game.get(str(p["game_id"]), "")]
     decisions = db.fetch_all(
-        "SELECT * FROM decision_log WHERE matchday_date = ? ORDER BY emitted_at",
+        "SELECT * FROM decision_log WHERE matchday_date = ? ORDER BY emitted_at DESC",
         (target_date,),
     )
     bets = db.fetch_all(
@@ -153,13 +162,13 @@ def generate_daily_report(
 
     lines.extend([
         "",
-        "## 3. Predicciones Disponibles, Cuotas y Valor Esperado (Top 10 por EV)",
+        "## 3. Predicciones Disponibles, Cuotas y Valor Esperado (Top 10 por EV, último ciclo de cada partido)",
         "",
         "| Partido | Mercado | Selección | Línea | Cuota Dec. | Prob. Implícita Bruta | Prob. Estimada (Cal.) | EV (%) | Proveedor |",
         "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
     ])
 
-    for p in preds[:10]:
+    for p in top_preds[:10]:
         match_label = f"{p['away_team']} @ {p['home_team']}"
         line_str = f"{p['line_value']}" if p["line_value"] is not None else "—"
         lines.append(
@@ -189,7 +198,7 @@ def generate_daily_report(
 
     lines.extend([
         "",
-        "## 5. Registro de Decisiones NO_BET (Muestra de Control)",
+        "## 5. Registro de Decisiones NO_BET (Muestra de Control, decisiones más recientes)",
     ])
     for nb in no_bets[:8]:
         detail = str(nb.get("reason_detail") or "")

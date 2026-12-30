@@ -130,7 +130,8 @@ def test_evidence_guided_allocation_prioritizes_non_no_edge_and_caps_no_edge(tmp
     db = DatabaseManager(tmp_path / "alloc.sqlite3")
 
     # Seed 16 settled games where total_points shadow signals have consistently negative CLV -> NO_EDGE
-    # and 10 moneyline shadow signals with mixed positive CLV -> INCONCLUSIVE (not capped)
+    # and 10 moneyline shadow signals with mixed positive CLV -> INCONCLUSIVE (not capped).
+    # The evidence that scales stakes is version-isolated, so the shadow signals belong to the active model.
     with db.connect() as conn:
         conn.execute(
             """
@@ -178,7 +179,7 @@ def test_evidence_guided_allocation_prioritizes_non_no_edge_and_caps_no_edge(tmp
                     closing_decimal_odds, closing_fair_prob, clv_pct, status, hypothetical_unit_profit,
                     emitted_at, settled_at, source_type
                 ) VALUES (?, ?, ?, '2026-11-20', 'total_points', 'UNDER', 225.5,
-                          'model_f_ensemble_v8', 'Pinnacle', 1.95, 0.55, 0.54,
+                          'model_f_ensemble_v9', 'Pinnacle', 1.95, 0.55, 0.54,
                           0.053, 5.3, 1.0, 'NO_BET', 'ACCEPTED',
                           2.05, 0.48, -4.0, 'LOST', -1.0,
                           '2026-11-20T18:00:00Z', '2026-11-21T03:00:00Z', 'OBSERVED')
@@ -195,7 +196,7 @@ def test_evidence_guided_allocation_prioritizes_non_no_edge_and_caps_no_edge(tmp
                         closing_decimal_odds, closing_fair_prob, clv_pct, status, hypothetical_unit_profit,
                         emitted_at, settled_at, source_type
                     ) VALUES (?, ?, ?, '2026-11-20', 'moneyline', 'HOME', NULL,
-                              'model_f_ensemble_v8', 'Pinnacle', 1.90, 0.56, 0.56,
+                              'model_f_ensemble_v9', 'Pinnacle', 1.90, 0.56, 0.56,
                               0.064, 6.4, 1.5, 'BET_PLACED', 'ACCEPTED',
                               1.85, 0.535, ?, 'WON', 0.90,
                               '2026-11-20T18:00:00Z', '2026-11-21T03:00:00Z', 'OBSERVED')
