@@ -23,8 +23,9 @@ from __future__ import annotations
 import hashlib
 import importlib
 import json
+import math
 import sqlite3
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
@@ -256,6 +257,141 @@ def build_sqlite_audit_manifest(sqlite_path: Path | str) -> dict[str, Any]:
         conn.close()
 
 
+def _parse_timestamp(text: str) -> datetime:
+    value = text.strip()
+    if value.endswith("Z"):
+        value = value[:-1] + "+00:00"
+    moment = datetime.fromisoformat(value)
+    return moment if moment.tzinfo is not None else moment.replace(tzinfo=timezone.utc)
+
+
+def _canonical_json_numbers(value: Any) -> Any:
+    """
+    JSON numbers compared as JSONB stores them (numeric): 1, 1.0 and 1e0 are one value and -0.0 is 0
+    (6,050 live predictions carry a -0.0 feature that JSONB returns as 0.0). Numbers are tagged so a
+    number never matches a string with the same text.
+    """
+    if isinstance(value, dict):
+        return {k: _canonical_json_numbers(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_canonical_json_numbers(v) for v in value]
+    if isinstance(value, bool) or value is None or isinstance(value, str):
+        return value
+    if isinstance(value, (int, float, Decimal)):
+        if isinstance(value, float) and not math.isfinite(value):
+            return {"#num": repr(value)}
+        dec = Decimal(repr(value)) if isinstance(value, float) else Decimal(value)
+        dec = Decimal(0) if dec == 0 else dec.normalize()
+        return {"#num": f"{dec:f}"}
+    return value
+
+
+def canonical_cell(value: Any, data_type: str, numeric_scale: int | None = None) -> Any:
+    """
+    One stored value in the form both engines agree on, given the PostgreSQL column type it lands in:
+    NUMERIC is rounded to the column scale (half away from zero, as PostgreSQL does), DOUBLE PRECISION
+    keeps the float's exact repr, TIMESTAMPTZ becomes UTC ISO-8601 with microseconds, DATE its ISO date,
+    BOOLEAN a bool, JSONB its sorted-key JSON (NULL becomes {} as the migration writes it), TEXT a str.
+    A value that cannot be read in the target type is kept as text, so it surfaces as a mismatch.
+    """
+    kind = str(data_type).lower()
+    if kind in ("json", "jsonb"):
+        if value is None:
+            parsed: Any = {}
+        elif isinstance(value, (dict, list)):
+            parsed = value
+        else:
+            text = str(value).strip()
+            try:
+                parsed = json.loads(text) if text else {}
+            except ValueError:
+                return f"INVALID_JSON:{text}"
+        return json.dumps(_canonical_json_numbers(parsed), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if value is None:
+        return None
+    try:
+        if kind == "numeric":
+            dec = Decimal(str(value))
+            if numeric_scale is not None:
+                dec = dec.quantize(Decimal(1).scaleb(-int(numeric_scale)), rounding=ROUND_HALF_UP)
+            if dec == 0:
+                dec = abs(dec)
+            return f"{dec:f}"
+        if kind in ("double precision", "real"):
+            return repr(float(value))
+        if kind in ("integer", "bigint", "smallint"):
+            return int(value)
+        if kind == "boolean":
+            return bool(value)
+        if kind.startswith("timestamp"):
+            moment = value if isinstance(value, datetime) else _parse_timestamp(str(value))
+            if moment.tzinfo is None:
+                moment = moment.replace(tzinfo=timezone.utc)
+            return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+        if kind == "date":
+            if isinstance(value, datetime):
+                return value.date().isoformat()
+            if isinstance(value, date):
+                return value.isoformat()
+            return date.fromisoformat(str(value).strip()[:10]).isoformat()
+    except (ArithmeticError, TypeError, ValueError):
+        return f"UNREADABLE:{value!r}"
+    return str(value)
+
+
+def _postgres_column_types(cur: Any, table: str) -> dict[str, tuple[str, int | None]]:
+    cur.execute(
+        """
+        SELECT column_name, data_type, numeric_scale
+        FROM information_schema.columns
+        WHERE table_schema = current_schema() AND table_name = %s
+        """,
+        (table,),
+    )
+    return {str(r[0]): (str(r[1]), int(r[2]) if r[2] is not None else None) for r in cur.fetchall()}
+
+
+def _combined_row_digest(rows: Any, columns: list[str], types: dict[str, tuple[str, int | None]]) -> str:
+    """Order-independent digest: SHA-256 over the sorted per-row digests (collations differ across engines)."""
+    row_digests: list[str] = []
+    for row in rows:
+        canonical = [canonical_cell(v, *types[c]) for c, v in zip(columns, tuple(row), strict=True)]
+        payload = json.dumps(canonical, ensure_ascii=False, separators=(",", ":"), default=str)
+        row_digests.append(hashlib.sha256(payload.encode("utf-8")).hexdigest())
+    combined = hashlib.sha256()
+    for digest in sorted(row_digests):
+        combined.update(digest.encode("ascii"))
+        combined.update(b"\n")
+    return combined.hexdigest()
+
+
+def compute_content_digests(
+    sq_conn: sqlite3.Connection,
+    pg_conn: Any,
+    columns_by_table: dict[str, list[str]],
+) -> dict[str, dict[str, str]]:
+    """
+    Canonical content digest of every migrated table on both sides, using the SQLite source columns and
+    the PostgreSQL column types (extra target-only columns such as clv_raw_pct are not compared).
+    """
+    out: dict[str, dict[str, str]] = {}
+    with pg_conn.cursor() as cur:
+        for table, columns in columns_by_table.items():
+            types = _postgres_column_types(cur, table)
+            missing = [c for c in columns if c not in types]
+            if missing:
+                out[table] = {"sqlite": "COLUMNS_PRESENT", "postgres": f"MISSING_COLUMNS:{','.join(missing)}"}
+                continue
+            col_sql = ", ".join(_quote_ident(c) for c in columns)
+            source_digest = _combined_row_digest(
+                sq_conn.execute(f"SELECT {col_sql} FROM {_quote_ident(table)}"), columns, types
+            )
+            cur.execute(f"SELECT {col_sql} FROM {_quote_ident(table)}")
+            target_digest = _combined_row_digest(cur.fetchall(), columns, types)
+            out[table] = {"sqlite": source_digest, "postgres": target_digest}
+    return out
+
+
 def build_postgres_parity_manifest(pg_conn: Any) -> dict[str, Any]:
     """Computes the target PostgreSQL 16 parity manifest using an open psycopg connection."""
     with pg_conn.cursor() as cur:
@@ -331,6 +467,15 @@ def compare_manifests(source: dict[str, Any], target: dict[str, Any]) -> list[st
         tgt_cnt = int(target["tables"].get(table, {}).get("row_count", -1))
         if src_cnt != tgt_cnt:
             mismatches.append(f"table {table} row_count mismatch: sqlite={src_cnt} vs postgres={tgt_cnt}")
+
+    # Row contents (canonical digests). Equal counts and financial totals do not prove the rows match: a
+    # migrated row with altered non-financial values must fail the parity check too. A digest present on
+    # one side only fails closed.
+    for table in MIGRATION_TABLE_ORDER:
+        src_digest = source["tables"][table].get("content_sha256_canonical")
+        tgt_digest = target["tables"].get(table, {}).get("content_sha256_canonical")
+        if (src_digest is not None or tgt_digest is not None) and src_digest != tgt_digest:
+            mismatches.append(f"table {table} content mismatch: sqlite={src_digest!r} vs postgres={tgt_digest!r}")
 
     for view in REQUIRED_OBSERVED_VIEWS:
         src_v = int(source["observed_views"][view])
@@ -513,15 +658,26 @@ def migrate_sqlite_to_postgres(
                     )
 
             target_manifest = build_postgres_parity_manifest(pg_conn)
-            mismatches = compare_manifests(source_manifest, target_manifest) if verify_parity else []
+            mismatches: list[str] = []
+            if verify_parity:
+                digests = compute_content_digests(
+                    sq_conn,
+                    pg_conn,
+                    {t: list(source_manifest["tables"][t]["columns"]) for t in MIGRATION_TABLE_ORDER},
+                )
+                for table, pair in digests.items():
+                    source_manifest["tables"][table]["content_sha256_canonical"] = pair["sqlite"]
+                    target_manifest["tables"].setdefault(table, {})["content_sha256_canonical"] = pair["postgres"]
+                mismatches = compare_manifests(source_manifest, target_manifest)
             if mismatches:
                 pg_conn.rollback()
                 raise ParityMismatchError(mismatches)
 
             pg_conn.commit()
             return {
-                "status": "MIGRATED_AND_VERIFIED",
-                "parity_ok": True,
+                # Without the parity check nothing was verified: never report it as verified.
+                "status": "MIGRATED_AND_VERIFIED" if verify_parity else "MIGRATED_UNVERIFIED",
+                "parity_ok": bool(verify_parity),
                 "clv_shock_events_recorded": len(shock_rows_to_insert),
                 "source_manifest": source_manifest,
                 "target_manifest": target_manifest,

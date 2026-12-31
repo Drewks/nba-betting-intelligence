@@ -72,12 +72,16 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   display_name                       = "GitHub Actions OIDC Provider"
 
   attribute_mapping = {
-    "google.subject"       = "assertion.sub"
-    "attribute.repository" = "assertion.repository"
-    "attribute.ref"        = "assertion.ref"
+    "google.subject"         = "assertion.sub"
+    "attribute.repository"   = "assertion.repository"
+    "attribute.ref"          = "assertion.ref"
+    "attribute.workflow_ref" = "assertion.workflow_ref"
   }
 
-  attribute_condition = "assertion.repository == '${var.github_repository}'"
+  # Only the deploy workflow running on the protected default branch can exchange a GitHub OIDC token.
+  # Checking the repository alone let a workflow_dispatch run from any feature branch (id-token: write)
+  # obtain the deployer identity and change Cloud Run resources without the protected-branch review.
+  attribute_condition = "assertion.repository == '${var.github_repository}' && assertion.ref == '${var.github_deploy_ref}' && assertion.workflow_ref == '${var.github_repository}/${var.github_deploy_workflow}@${var.github_deploy_ref}'"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"

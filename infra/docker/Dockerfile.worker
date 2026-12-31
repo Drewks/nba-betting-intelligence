@@ -30,4 +30,6 @@ RUN useradd --create-home --uid 10001 appuser
 USER appuser
 
 EXPOSE 8080
-CMD ["python", "scripts/migrate_sqlite_to_postgres.py", "--help"]
+# Cloud Run sends requests to $PORT (8080): serve the scheduler and Cloud Tasks endpoints. The migration
+# Cloud Run job uses this image with its own command (scripts/migrate_sqlite_to_postgres.py).
+CMD ["python", "-m", "src.orchestration.worker_app"]

@@ -15,6 +15,18 @@ variable "github_repository" {
   default     = "Drewks/nba-betting-intelligence"
 }
 
+variable "github_deploy_ref" {
+  description = "Only GitHub Actions runs on this ref (the protected default branch) can obtain GCP credentials via Workload Identity Federation."
+  type        = string
+  default     = "refs/heads/main"
+}
+
+variable "github_deploy_workflow" {
+  description = "Path of the only workflow allowed to obtain GCP credentials via Workload Identity Federation."
+  type        = string
+  default     = ".github/workflows/gcp_phase0_deploy.yml"
+}
+
 variable "cloud_sql_tier" {
   description = "Cloud SQL PostgreSQL 16 machine tier (e.g. db-g1-small ~$35/mo Zonal or db-custom-2-7680 for HA)."
   type        = string

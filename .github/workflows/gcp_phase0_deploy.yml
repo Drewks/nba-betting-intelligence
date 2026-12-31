@@ -87,13 +87,15 @@ jobs:
             --image="${IMAGE_URI}" \
             --update-env-vars="SIMULATION_ONLY=true"
 
+      # The job's command (Terraform) is already `python scripts/migrate_sqlite_to_postgres.py`: --args
+      # carries only the CLI options (repeating the script path failed with "unrecognized arguments").
       - name: Run VPC DB Migration Job (Dry-Run Parity Audit)
         if: ${{ inputs.action == 'run_db_migrate_dry_run' }}
         run: |
           gcloud run jobs update nba-db-migrate \
             --region="${GCP_REGION}" \
             --image="${IMAGE_URI}" \
-            --args="scripts/migrate_sqlite_to_postgres.py,--gcs-uri,${SNAPSHOT_URI},--dry-run"
+            --args="--gcs-uri,${SNAPSHOT_URI},--dry-run"
           gcloud run jobs execute nba-db-migrate --region="${GCP_REGION}" --wait
 
       - name: Run VPC DB Migration Job (Atomic Live Cutover + Cent-Exact Parity)
@@ -102,5 +104,5 @@ jobs:
           gcloud run jobs update nba-db-migrate \
             --region="${GCP_REGION}" \
             --image="${IMAGE_URI}" \
-            --args="scripts/migrate_sqlite_to_postgres.py,--gcs-uri,${SNAPSHOT_URI}"
+            --args="--gcs-uri,${SNAPSHOT_URI}"
           gcloud run jobs execute nba-db-migrate --region="${GCP_REGION}" --wait
