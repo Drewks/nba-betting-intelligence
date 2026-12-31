@@ -462,8 +462,14 @@ def evaluate_scheduled_slate_candidates(
                 p_push=p_push_val,
                 raw_model_prob=raw_p,
             )
-            pred_id = f"PRED_{model_f.version_id}_{o['odds_id']}"
+            # One immutable prediction row per decision. Every cycle re-decides the quotes still on the board
+            # (new anchor weight, refitted calibrator); with one id per quote the INSERT OR IGNORE below kept
+            # only the first cycle's row, so 894 of 5,816 V9 decisions (15%) had no prediction row with the
+            # inputs they were decided on. The shadow ledger keeps one signal per quote (quote_prediction_id).
+            quote_pred_id = f"PRED_{model_f.version_id}_{o['odds_id']}"
+            pred_id = f"{quote_pred_id}_{decision_dt.strftime('%Y%m%dT%H%M%SZ')}"
             opp["prediction_id"] = pred_id
+            opp["quote_prediction_id"] = quote_pred_id
             opp["raw_probability"] = raw_p
             opp["calibrated_probability"] = opp["estimated_probability"]
             opp["run_manifest_id"] = run_manifest_id

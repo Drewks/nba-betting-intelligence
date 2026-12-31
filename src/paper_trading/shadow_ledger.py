@@ -35,11 +35,15 @@ _NON_ELIGIBLE_REASONS = {
 }
 
 # Signals rejected for insufficient edge or epistemic uncertainty are kept in the shadow ledger
-# for diagnostics, but must never pollute the CLV evidence used to scale live Kelly stakes.
+# for diagnostics, but must never pollute the CLV evidence used to scale live Kelly stakes. The same holds
+# for prices above the odds caps (EXCESSIVE_LONGSHOT_VARIANCE): the policy can never bet them, and in
+# December 2026 they were 53 of 101 eligible moneyline signals, enough to turn an INCONCLUSIVE verdict on
+# the bettable prices (-1.28%, CI [-3.22, +0.65]) into NO_EDGE and halve every moneyline Kelly stake.
 _EVIDENCE_EXCLUDED_REASONS = frozenset({
     "EV_BELOW_THRESHOLD",
     "MODEL_MARKET_DISAGREEMENT",
     "CONFORMAL_UNCERTAINTY_TOO_WIDE",
+    "EXCESSIVE_LONGSHOT_VARIANCE",
 })
 
 
@@ -185,8 +189,11 @@ def record_shadow_slate(
         emitted_at = str(cand.get("emitted_at") or cand.get("simulated_prediction_time") or now_str)
         m_ver = str(cand.get("model_version_id") or default_model_version_id)
         pred_id = cand.get("prediction_id")
-        if pred_id:
-            shadow_id = f"SHD_{pred_id}"
+        # One shadow signal per observed quote: the production cycle gives every decision its own
+        # prediction id, and a quote re-decided in a later cycle must not count as a new 1u signal.
+        quote_pred_id = cand.get("quote_prediction_id") or pred_id
+        if quote_pred_id:
+            shadow_id = f"SHD_{quote_pred_id}"
         else:
             digest = hashlib.sha1(
                 f"{gid}|{mkt}|{ck[2]}|{ck[3]}|{cand.get('odds_provider', '')}|{emitted_at}".encode("utf-8")
@@ -196,7 +203,9 @@ def record_shadow_slate(
         f_full = kelly_fraction_full(cal_prob, dec_odds)
         hypo_stake = round(max(0.0, float(bankroll_pen) * min(f_full * float(kelly_fraction), float(max_bankroll_fraction))), 4)
 
-        changes = db.execute_insert(
+        # execute_insert returns None, so its result never counted a row: read the row count instead.
+        before = db.fetch_one("SELECT COUNT(*) AS n FROM shadow_candidates WHERE shadow_id = ?", (shadow_id,))
+        db.execute_insert(
             """
             INSERT OR IGNORE INTO shadow_candidates (
                 shadow_id, prediction_id, game_id, matchday_date, market, selection, line_value,
@@ -226,7 +235,8 @@ def record_shadow_slate(
                 emitted_at,
             ),
         )
-        if changes:
+        after = db.fetch_one("SELECT COUNT(*) AS n FROM shadow_candidates WHERE shadow_id = ?", (shadow_id,))
+        if int((after or {}).get("n") or 0) > int((before or {}).get("n") or 0):
             inserted += 1
     return inserted
 
@@ -357,24 +367,34 @@ def clv_evidence(
     }
 
 
-def clv_evidence_by_market(db: Any, *, min_ev_pct: float | None = None) -> dict[str, dict[str, Any]]:
+def clv_evidence_by_market(
+    db: Any,
+    *,
+    min_ev_pct: float | None = None,
+    model_version_id: str | None = None,
+) -> dict[str, dict[str, Any]]:
     """
     CLV evidence of the settled eligible `+EV` shadow signals of each market (one independent unit per game).
 
-    Excludes signals rejected for `EV_BELOW_THRESHOLD`, `MODEL_MARKET_DISAGREEMENT`, or
-    `CONFORMAL_UNCERTAINTY_TOO_WIDE`, and evaluates against line-movement-adjusted closing prices.
+    Excludes signals rejected for `EV_BELOW_THRESHOLD`, `MODEL_MARKET_DISAGREEMENT`,
+    `CONFORMAL_UNCERTAINTY_TOO_WIDE` or `EXCESSIVE_LONGSHOT_VARIANCE`, and evaluates against
+    line-movement-adjusted closing prices. With `model_version_id`, only that model's signals count
+    (production passes the active version: the totals verdict of December 2026 rested on 29 games of
+    the retired V8 and 2 of V9).
     """
     has_table = db.fetch_one("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'shadow_candidates'")
     if not has_table:
         return {}
     effective_min_ev = _resolve_default_min_ev_pct() if min_ev_pct is None else float(min_ev_pct)
+    version_clause = "AND model_version_id = ?" if model_version_id else ""
     rows = db.fetch_all(
-        """
+        f"""
         SELECT shadow_id, game_id, market, selection, line_value, odds_provider, decimal_odds,
                ev_unit, ev_pct, rejection_reason, clv_pct
         FROM shadow_candidates
-        WHERE status IN ('WON', 'LOST', 'PUSH')
-        """
+        WHERE status IN ('WON', 'LOST', 'PUSH') {version_clause}
+        """,
+        (model_version_id,) if model_version_id else (),
     )
     closing_index = _load_observed_closing_index(db)
     by_market: dict[str, tuple[list[float], list[str]]] = defaultdict(lambda: ([], []))

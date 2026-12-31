@@ -24,6 +24,25 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_WINDOW_MINUTES = 45
 
+# Decision windows the capture loop dispatches to the main cycle. GitHub fires this repository's crons
+# 2-23 h late (December 2026: median 5-9 h per cron), so a window bound to a cron lands at a random time
+# relative to tip-off: 18 of 180 games were last decided more than 8 h before tip and a whole 11-game slate
+# (2026-12-14) 18-21 h before, with a stale injury report. The loop runs every 15 minutes, so it places the
+# windows relative to each game's start instead:
+#   - morning: the next game starts 8-12 h ahead (opening lines; the anchor schedule's model weight is
+#     near its opening value),
+#   - sniper: a game starts 45-120 min ahead (latest official injury report, before the close).
+MORNING_LEAD_MINUTES: tuple[int, int] = (480, 720)
+SNIPER_LEAD_MINUTES: tuple[int, int] = (45, 120)
+# A window is not repeated while the last pre-game decision cycle (run manifest with mode=pregame) is this recent:
+# one sniper per wave of tip-offs (00:00/00:30/01:00 UTC are one wave), since every main cycle spends
+# TheOddsAPI credits (500 per month, 450 used by 2026-12-30).
+MORNING_COOLDOWN_MINUTES = 360
+SNIPER_COOLDOWN_MINUTES = 150
+# Whatever the windows say, no dispatch while any main cycle was created this recently: a main cycle that
+# fails before saving its manifest must not be re-dispatched on every loop iteration.
+DISPATCH_GUARD_MINUTES = 30
+
 
 # Tables a closing capture can add rows to. Opening the database rewrites its bytes even when nothing
 # changes, so "did the capture add data" is decided on row counts, never on the file.
@@ -55,6 +74,56 @@ def games_in_closing_window(db: Any, now: datetime, window_minutes: int = DEFAUL
         (now_str, end_str),
     )
     return [dict(r) for r in rows]
+
+
+def last_pregame_decision_at(db: Any) -> datetime | None:
+    """Creation time of the latest run manifest of a pre-game decision cycle (morning or sniper window)."""
+    row = db.fetch_one(
+        """
+        SELECT MAX(created_at) AS created_at
+        FROM run_manifests
+        WHERE notes LIKE 'mode=pregame%'
+        """
+    )
+    raw = (row or {}).get("created_at")
+    return parse_iso_utc(str(raw)) if raw else None
+
+
+def plan_decision_window(
+    db: Any,
+    now: datetime,
+    last_main_run_at: datetime | None = None,
+) -> str | None:
+    """
+    Which main-cycle window the capture loop should dispatch now: "sniper", "morning" or None.
+
+    `last_main_run_at` is the creation time of the latest main-cycle workflow run of any mode (the loop
+    reads it from the GitHub API); the cooldowns use the latest pre-game decision recorded in the database.
+    """
+    def minutes_since(moment: datetime | None) -> float | None:
+        return None if moment is None else (now - moment).total_seconds() / 60.0
+
+    since_run = minutes_since(last_main_run_at)
+    if since_run is not None and since_run < DISPATCH_GUARD_MINUTES:
+        return None
+    since_decision = minutes_since(last_pregame_decision_at(db))
+
+    def cooled(cooldown_minutes: int) -> bool:
+        return since_decision is None or since_decision >= cooldown_minutes
+
+    leads = sorted(
+        (parse_iso_utc(g["game_start_time"]) - now).total_seconds() / 60.0
+        for g in games_in_closing_window(db, now, MORNING_LEAD_MINUTES[1])
+    )
+    if not leads:
+        return None
+    sniper_lo, sniper_hi = SNIPER_LEAD_MINUTES
+    if cooled(SNIPER_COOLDOWN_MINUTES) and any(sniper_lo < lead <= sniper_hi for lead in leads):
+        return "sniper"
+    morning_lo, morning_hi = MORNING_LEAD_MINUTES
+    if cooled(MORNING_COOLDOWN_MINUTES) and morning_lo < leads[0] <= morning_hi:
+        return "morning"
+    return None
 
 
 def capture_closing_window(

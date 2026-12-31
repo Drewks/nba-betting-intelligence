@@ -382,6 +382,11 @@ def _fmt_weight(value: Any) -> str:
     return f"{float(value):.2f}" if value is not None else "base"
 
 
+def _pct_or_nd(value: Any) -> str:
+    """A percentage as the report prints it, or "n/d" when the partition has no bets (it rendered "None%")."""
+    return "n/d" if value is None else f"{value}%"
+
+
 def _fmt_weight_range(values: list[float]) -> str:
     lo, hi = min(values), max(values)
     return _fmt_weight(lo) if abs(hi - lo) < 1e-12 else f"{_fmt_weight(lo)}–{_fmt_weight(hi)}"
@@ -558,14 +563,14 @@ def render_markdown(result: dict[str, Any], sensitivity: dict[str, Any] | None =
             )
             lines.append(
                 f"- Protocolo congelado: `{hp.get('frozen_protocol_id')}` | "
-                f"Desarrollo (`{','.join(hp.get('development_seasons') or [])}`): `{dev.get('games')}` juegos, `{dev.get('bets')}` bets, ROI `{dev.get('roi_flat_pct')}%`, CLV `{dev.get('mean_clv_pct')}%` | "
-                f"{hold_label} (`{hp.get('holdout_season')}`): `{hld.get('games')}` juegos, `{hld.get('bets')}` bets, ROI `{hld.get('roi_flat_pct')}%`"
+                f"Desarrollo (`{','.join(hp.get('development_seasons') or [])}`): `{dev.get('games')}` juegos, `{dev.get('bets')}` bets, ROI `{_pct_or_nd(dev.get('roi_flat_pct'))}`, CLV `{_pct_or_nd(dev.get('mean_clv_pct'))}` | "
+                f"{hold_label} (`{hp.get('holdout_season')}`): `{hld.get('games')}` juegos, `{hld.get('bets')}` bets, ROI `{_pct_or_nd(hld.get('roi_flat_pct'))}`"
             )
             fwd = hp.get("forward_holdout") or {}
             if fwd:
                 lines.append(
                     f"- **Holdout hacia adelante** (partidos desde `{fwd.get('start_utc')}`, único fuera de muestra real): "
-                    f"`{fwd.get('games')}` juegos, `{fwd.get('bets')}` bets, ROI `{fwd.get('roi_flat_pct')}%`, CLV `{fwd.get('mean_clv_pct')}%`"
+                    f"`{fwd.get('games')}` juegos, `{fwd.get('bets')}` bets, ROI `{_pct_or_nd(fwd.get('roi_flat_pct'))}`, CLV `{_pct_or_nd(fwd.get('mean_clv_pct'))}`"
                 )
         if mt:
             roi_mt = mt.get("roi") or {}
@@ -578,13 +583,13 @@ def render_markdown(result: dict[str, Any], sensitivity: dict[str, Any] | None =
         if us:
             lines.append(
                 f"- **Uncapped Shadow (1u sin mínimos ni tope diario)**: `{us.get('bets')}` señales, "
-                f"ROI 1u `{us.get('roi_1u_pct')}%`, CLV medio `{us.get('mean_clv_pct')}%`"
+                f"ROI 1u `{_pct_or_nd(us.get('roi_1u_pct'))}`, CLV medio `{_pct_or_nd(us.get('mean_clv_pct'))}`"
             )
         if tc:
             est = tc.get("estimator") or {}
             lines.append(
                 f"- **Totals CLV-Targeted (1u anticipación cierre, sin holdout en fit)**: `{tc.get('bets')}` bets, "
-                f"ROI 1u `{tc.get('roi_1u_pct')}%`, CLV `{tc.get('mean_clv_pct')}%`, pendiente final `{est.get('slope')}` (`n={est.get('sample_size')}`)"
+                f"ROI 1u `{_pct_or_nd(tc.get('roi_1u_pct'))}`, CLV `{_pct_or_nd(tc.get('mean_clv_pct'))}`, pendiente final `{est.get('slope')}` (`n={est.get('sample_size')}`)"
             )
 
     lines += [

@@ -4,9 +4,13 @@ Captures closing lines for games that start within the next minutes (`scripts/ca
 Run every 15 minutes during the tip-off window by `.github/workflows/closing_capture.yml`, so CLV is
 measured against a line taken minutes before tip-off instead of the last regular cycle (23:35 UTC).
 
+It also tells the loop which main-cycle window is due (`--plan-window`): GitHub fires the main cycle's
+crons hours late, so the loop dispatches the morning and sniper windows relative to each game's tip-off.
+
 Usage:
   uv run python scripts/capture_closing_odds.py               # default 45-minute window
   uv run python scripts/capture_closing_odds.py --window 30
+  uv run python scripts/capture_closing_odds.py --plan-window --last-main-run 2026-12-30T15:02:11Z
 """
 
 from __future__ import annotations
@@ -28,8 +32,10 @@ from src.ingestion.closing_capture import (
     capture_closing_window,
     capture_fingerprint,
     games_in_closing_window,
+    plan_decision_window,
 )
 from src.storage.db import DatabaseManager
+from src.validation.validator import DataValidationError, parse_iso_utc
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
@@ -49,6 +55,16 @@ def main() -> None:
         action="store_true",
         help="Only print the row-count fingerprint of the tables a capture writes (used by the loop)",
     )
+    parser.add_argument(
+        "--plan-window",
+        action="store_true",
+        help="Only print the main-cycle window due now: sniper, morning or none (used by the loop)",
+    )
+    parser.add_argument(
+        "--last-main-run",
+        default="",
+        help="Creation time (ISO-8601 UTC) of the latest main-cycle workflow run, for --plan-window",
+    )
     args = parser.parse_args()
 
     db = DatabaseManager(args.db)
@@ -57,6 +73,13 @@ def main() -> None:
         return
     if args.count_upcoming is not None:
         print(len(games_in_closing_window(db, datetime.now(timezone.utc), args.count_upcoming)))
+        return
+    if args.plan_window:
+        try:
+            last_main_run = parse_iso_utc(args.last_main_run) if args.last_main_run else None
+        except DataValidationError:
+            last_main_run = None
+        print(plan_decision_window(db, datetime.now(timezone.utc), last_main_run) or "none")
         return
     summary = capture_closing_window(db, window_minutes=args.window)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
