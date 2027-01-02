@@ -1,0 +1,61 @@
+{
+  "pixelrag_installed": true,
+  "external_mcp_server_installed": false,
+  "pixelrag_status": "OPERATIONAL_NATIVE_TABULAR_RAG (BROWSERBASE_CLOUD_CDP, 34 docs indexed)",
+  "playwright_engine_used": "BROWSERBASE_CLOUD_CDP",
+  "indexed_documents_count": 34,
+  "top_retrieved_context": [
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Jarrett Allen C Jan 2 Day-To-Day Jan 1: Allen (right knee injury management) is questionable for Saturday's game against the Hornets.",
+      "relevance_score": 0.334,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Ernest Udeh Jr. C Jan 2 Day-To-Day",
+      "relevance_score": 0.3084,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Josh Giddey G Jan 2 Day-To-Day Jan 1: Giddey (right low back spasms) is questionable for Saturday's game against the Lakers.",
+      "relevance_score": 0.2565,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Jayson Tatum F Jan 2 Day-To-Day Jan 2: Tatum (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",
+      "relevance_score": 0.1969,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Mitchell Robinson C Jan 2 Day-To-Day Jan 2: Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",
+      "relevance_score": 0.1881,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Tobe Awaka F Jan 1 Day-To-Day Dec 31: Awaka did not see the floor in Saturday's 115-106 loss to the Pistons.",
+      "relevance_score": 0.1711,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Devin Carter G Jan 2 Day-To-Day Jan 2: Carter (right wrist sprain) is out for Friday's game against the Jazz, Jack Simone of BostonSportsJournal.com reports.",
+      "relevance_score": 0.1672,
+      "captured_at": "2027-01-02T14:10:25Z"
+    },
+    {
+      "source": "browserbase_cloud_espn_injuries_table",
+      "snippet": "Paul George F Jan 2 Day-To-Day Jan 2: George stated his arm feels \"fine\" after exiting Friday's 121-107 win over Utah, Bobby Krivitsky of Forbes.com reports.",
+      "relevance_score": 0.155,
+      "captured_at": "2027-01-02T14:10:25Z"
+    }
+  ],
+  "mode_used": "NATIVE_PLAYWRIGHT_TABULAR_RAG_AND_STRUCTURED_CROSSCHECK",
+  "direct_betting_probabilities_emitted": false,
+  "confidence_score": 0.95,
+  "limitations_documented": "No existe servidor MCP externo 'PixelRAG' en mcp_config.json; por ello opera el motor nativo Visual/Tabular RAG (Playwright Chromium DOM + TF-IDF Vector Index) contrastado contra ESPN API."
+}
